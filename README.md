@@ -2,6 +2,8 @@
 
 **Experimental research.** Five operation paths with a trusted Rust verifier, 25 new paired cases and 14 signed state transitions. Do not use these artifacts to control funds.
 
+**[0.40 Failure ABI experiment](research/failure-abi/)** · 46/46 paired verdicts and numeric exits agree, including 31 rejections. The public baseline below remains pinned for independent reproduction.
+
 | Reference | Identity |
 | --- | --- |
 | Original project | [utxostack/ckb-bitcoin-spv-contracts](https://github.com/utxostack/ckb-bitcoin-spv-contracts) at [`94f5606bf3a80c201dc1bd341d739c32c1a29198`](https://github.com/utxostack/ckb-bitcoin-spv-contracts/tree/94f5606bf3a80c201dc1bd341d739c32c1a29198) |

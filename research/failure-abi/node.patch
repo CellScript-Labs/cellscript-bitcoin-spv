@@ -1,0 +1,24 @@
+diff --git a/node/src/main.rs b/node/src/main.rs
+--- a/node/src/main.rs
++++ b/node/src/main.rs
+@@ -185 +185 @@
+-        controls.insert("info".into(), invalid(bad, Some(&bootstrap), "wrong initial tip", create, if self.mixed { 5 } else { 37 })?);
++        controls.insert("info".into(), invalid(bad, Some(&bootstrap), "wrong initial tip", create, 37)?);
+@@ -222 +222 @@
+-        controls.insert("partial".into(), invalid(partial, None, "partial destruction", spend, if self.mixed { 5 } else { 47 })?);
++        controls.insert("partial".into(), invalid(partial, None, "partial destruction", spend, 47)?);
+@@ -225 +225 @@
+-            controls.insert("reset".into(), invalid(reset, None, "reset outside testnet", spend, if self.mixed { 5 } else { 16 })?);
++            controls.insert("reset".into(), invalid(reset, None, "reset outside testnet", spend, 16)?);
+diff --git a/node/src/receipts.rs b/node/src/receipts.rs
+--- a/node/src/receipts.rs
++++ b/node/src/receipts.rs
+@@ -168 +168 @@
+-            for (label, code) in [("id", 35), ("info", if mixed { 5 } else { 37 }), ("client", 40), ("height", 105), ("pow", 106)] {
++            for (label, code) in [("id", 35), ("info", 37), ("client", 40), ("height", 105), ("pow", 106)] {
+@@ -174 +174 @@
+-            rejected(&checks["partial"], spend, &hash, if mixed { 5 } else { 47 })?;
++            rejected(&checks["partial"], spend, &hash, 47)?;
+@@ -183 +183 @@
+-                    ("reset", if mixed { 5 } else { 16 }),
++                    ("reset", 16),

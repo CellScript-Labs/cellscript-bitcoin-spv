@@ -1,0 +1,427 @@
+{
+  "schema": "grand-translation-failure-abi-extension-v1",
+  "baseline": "318a4d3fba98e1a8e140977620b8522798065985",
+  "upstream": "94f5606bf3a80c201dc1bd341d739c32c1a29198",
+  "historical_compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "control_compiler": "72c1bc7fa3f55c1218201bde1395682c7289fad6",
+  "compiler": "788968d6f1bdc04d3e7ba85af533309e0ecf8112",
+  "equivalence_proven": false,
+  "entries": {
+    "lifecycle": {
+      "source": "src/lifecycle.cell",
+      "control_source": {
+        "sha256": "59724ed3685772052afae47ea7f60ecfe898c08ab25a98af7ab11e43f445ae1e",
+        "physical_lines": 22,
+        "source_bytes": 809
+      },
+      "mapped_source": {
+        "sha256": "4c35adb8f831cfa81f6d02a5a05403fd5aad5f3d650e7049b9137a97a3c9d517",
+        "physical_lines": 47,
+        "source_bytes": 1768
+      },
+      "control_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "type-script"
+          },
+          {
+            "source": {
+              "kind": "group-output"
+            },
+            "access": "cardinality"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": []
+      },
+      "mapped_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "type-script"
+          },
+          {
+            "source": {
+              "kind": "group-output"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "group-output"
+            },
+            "access": "type-script"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": []
+      },
+      "control_proof_records": 8,
+      "mapped_proof_records": 21,
+      "mapped_failure_proofs": 10,
+      "failure_abi": {
+        "schema": "cellscript-failure-abi-v1",
+        "assignments": [
+          {
+            "module": "bitcoin_spv::lifecycle",
+            "declaration": "LifecycleError",
+            "variant": "CreateNotEnoughCells",
+            "exit": 32
+          },
+          {
+            "module": "bitcoin_spv::lifecycle",
+            "declaration": "LifecycleError",
+            "variant": "DestroyNotEnoughCells",
+            "exit": 47
+          },
+          {
+            "module": "bitcoin_spv::lifecycle",
+            "declaration": "LifecycleError",
+            "variant": "Encoding",
+            "exit": 4
+          },
+          {
+            "module": "bitcoin_spv::lifecycle",
+            "declaration": "LifecycleError",
+            "variant": "ReorgInputMalformed",
+            "exit": 65
+          },
+          {
+            "module": "bitcoin_spv::lifecycle",
+            "declaration": "LifecycleError",
+            "variant": "UnknownOperation",
+            "exit": 16
+          },
+          {
+            "module": "bitcoin_spv::lifecycle",
+            "declaration": "LifecycleError",
+            "variant": "UpdateInputInfoNotFound",
+            "exit": 48
+          }
+        ]
+      },
+      "checker_accepted": true,
+      "strict_issues": 0
+    },
+    "client": {
+      "source": "client/src/main.cell",
+      "control_source": {
+        "sha256": "9433ffe1ca788e73c27293e58ac5f84c6c05cbe0779d3ccb09753aee13d26965",
+        "physical_lines": 77,
+        "source_bytes": 3025
+      },
+      "mapped_source": {
+        "sha256": "8b16c832faa6fb54d612ada108927daee8c18f59e5d8e4c982ecaa4c32465b62",
+        "physical_lines": 85,
+        "source_bytes": 3674
+      },
+      "control_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "cell-dep"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "cell-dep"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "current-script"
+            },
+            "access": "script"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "type-script"
+          },
+          {
+            "source": {
+              "kind": "group-output"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "group-output"
+            },
+            "access": "type-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "type-script"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": [
+          "exec"
+        ]
+      },
+      "mapped_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "cell-dep"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "cell-dep"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "current-script"
+            },
+            "access": "script"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "type-script"
+          },
+          {
+            "source": {
+              "kind": "group-output"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "group-output"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "group-output"
+            },
+            "access": "type-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "type-script"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": [
+          "exec"
+        ]
+      },
+      "control_proof_records": 27,
+      "mapped_proof_records": 45,
+      "mapped_failure_proofs": 15,
+      "failure_abi": {
+        "schema": "cellscript-failure-abi-v1",
+        "assignments": [
+          {
+            "module": "bitcoin_spv::client",
+            "declaration": "ClientError",
+            "variant": "CreateBadClientCellData",
+            "exit": 39
+          },
+          {
+            "module": "bitcoin_spv::client",
+            "declaration": "ClientError",
+            "variant": "CreateBadInfoCellData",
+            "exit": 36
+          },
+          {
+            "module": "bitcoin_spv::client",
+            "declaration": "ClientError",
+            "variant": "CreateCellsCountNotMatched",
+            "exit": 34
+          },
+          {
+            "module": "bitcoin_spv::client",
+            "declaration": "ClientError",
+            "variant": "CreateInfoIndexShouldBeZero",
+            "exit": 37
+          },
+          {
+            "module": "bitcoin_spv::client",
+            "declaration": "ClientError",
+            "variant": "CreateNewClientIsIncorrect",
+            "exit": 40
+          },
+          {
+            "module": "bitcoin_spv::client",
+            "declaration": "ClientError",
+            "variant": "CreateNotEnoughCells",
+            "exit": 32
+          },
+          {
+            "module": "bitcoin_spv::client",
+            "declaration": "ClientError",
+            "variant": "CreateShouldBeOrdered",
+            "exit": 33
+          },
+          {
+            "module": "bitcoin_spv::client",
+            "declaration": "ClientError",
+            "variant": "DestroyNotEnoughCells",
+            "exit": 47
+          },
+          {
+            "module": "bitcoin_spv::client",
+            "declaration": "ClientError",
+            "variant": "Encoding",
+            "exit": 4
+          },
+          {
+            "module": "bitcoin_spv::client",
+            "declaration": "ClientError",
+            "variant": "UnknownOperation",
+            "exit": 16
+          }
+        ]
+      },
+      "checker_accepted": true,
+      "strict_issues": 0
+    }
+  },
+  "samples": [
+    {
+      "name": "lifecycle",
+      "entry": "lifecycle",
+      "pairs": 21,
+      "accepted": 7,
+      "rejected": 14,
+      "before_exit_differences": 14,
+      "after_exit_differences": 0,
+      "unannotated_replay_sha256": "a41c2fefd282456ae4b0f902a7d47424a21db24c90ac1bfa5140fb3d2527946b",
+      "candidate_replay_sha256": "3676c6e6b12c44d5cc418e0c282a9f125f75907bea9d2fe48352dbd57a400d5a",
+      "upstream": {
+        "elf_sha256": "080f9b9cf20b182c12a615a07818c5ec0379f72bf90154d7dc4f86a91bd1498e",
+        "elf_bytes": 135888,
+        "code_cell_shannons": 13594900000000,
+        "accepted_cycles": 1624425,
+        "rejected_cycles": 3227940,
+        "peak_stack_bytes": 3152,
+        "max_touched_bytes": 679936
+      },
+      "control": {
+        "elf_sha256": "dc75a8bf3854aa1764205948e5c421d269e5d3c5f848b311357b6b07ee6184c2",
+        "elf_bytes": 2520,
+        "code_cell_shannons": 258100000000,
+        "accepted_cycles": 44463,
+        "rejected_cycles": 90517,
+        "peak_stack_bytes": 2656,
+        "max_touched_bytes": 12288
+      },
+      "mapped": {
+        "elf_sha256": "1bc616ea885674e0c13b2cd25c477a08b2880eada9431334cf837281f0a63692",
+        "elf_bytes": 2992,
+        "code_cell_shannons": 305300000000,
+        "accepted_cycles": 45301,
+        "rejected_cycles": 94624,
+        "peak_stack_bytes": 2784,
+        "max_touched_bytes": 12288
+      }
+    },
+    {
+      "name": "client",
+      "entry": "client",
+      "pairs": 25,
+      "accepted": 8,
+      "rejected": 17,
+      "before_exit_differences": 6,
+      "after_exit_differences": 0,
+      "unannotated_replay_sha256": "d91b8ed07683dcf4ecbbac675f2b51c574274616c807137821668cae607de6a0",
+      "candidate_replay_sha256": "5436bdbce534630ca524353b0eb517553889933b3bcb15bba65866079368089f",
+      "upstream": {
+        "elf_sha256": "080f9b9cf20b182c12a615a07818c5ec0379f72bf90154d7dc4f86a91bd1498e",
+        "elf_bytes": 135888,
+        "code_cell_shannons": 13594900000000,
+        "accepted_cycles": 5761051,
+        "rejected_cycles": 7990447,
+        "peak_stack_bytes": 6176,
+        "max_touched_bytes": 684032
+      },
+      "control": {
+        "elf_sha256": "697f396033a251b4b35196edadace56958382f18aafea91bb03e95a0b77b1371",
+        "elf_bytes": 6496,
+        "code_cell_shannons": 655700000000,
+        "accepted_cycles": 5931722,
+        "rejected_cycles": 7255451,
+        "peak_stack_bytes": 3216,
+        "max_touched_bytes": 16384
+      },
+      "mapped": {
+        "elf_sha256": "8e5b8f5c7411859b9204cbd37d594e5f4692f3b23a870e08a42ae80a68f2448a",
+        "elf_bytes": 6504,
+        "code_cell_shannons": 656500000000,
+        "accepted_cycles": 5926714,
+        "rejected_cycles": 7254766,
+        "peak_stack_bytes": 3232,
+        "max_touched_bytes": 16384
+      }
+    }
+  ]
+}
