@@ -22,6 +22,8 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
+[Witness handling and review](docs/WITNESS.md) · [Recorded layouts](docs/witness.json)
+
 [Client comparison](docs/CLIENT.md) · [Signed local chain](docs/SIGNED_NODE.md) · [Lifecycle Type](src/lifecycle.cell) · [Paired results](docs/LIFECYCLE.md) · [Dispatch study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
 
 The [client](client/src/main.cell) implements group dispatch, initial layout, testnet reset and destruction. It invokes the full pinned Rust program for creation, updates and reorganization, including all Bitcoin proofs. The translated code dependency and signing identity change. The seven transitions on each arm include both mainnet Bitcoin headers and testnet3 genesis on an isolated CKB chain. Competing forks and live Bitcoin synchronization remain open.
