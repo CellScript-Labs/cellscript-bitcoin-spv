@@ -2,7 +2,7 @@
 
 ## Evidence boundary · High · Open
 
-Run `./scripts/check.sh` and examine the [12 selected cases](docs/measurements.json). The independent checker accepts this artifact. The acceptance target also requires the complete original ABI, paired transactions, both assurance modes and a signed node replay. The experiment checks dispatch, creation count and destruction count. It does not validate the Type ID, ordering, bootstrap, flags encoding, Bitcoin headers, difficulty, chain work, inclusion proofs, client rotation or ownership paths.
+Run ./scripts/check.sh and examine [21 pairs](docs/lifecycle.json). Eight strict ProofPlan records pass for the subset. Missing evidence includes full bootstrap and update semantics, both assurance modes and a signed node replay. See [lifecycle limits](docs/LIFECYCLE.md).
 
 Track these as integration gaps. No compiler defect is inferred from an unfinished protocol. Resolve them with generic role and witness bindings and compare against actual reference executions. Record each compiler change separately from the protocol revision.
 

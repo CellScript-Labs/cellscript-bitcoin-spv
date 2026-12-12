@@ -1,5 +1,7 @@
 # Bitcoin SPV Contracts evidence · 2026-12-12
 
+This page covers the initial dispatch projection. See [the lifecycle comparison](LIFECYCLE.md) for original-ELF replay.
+
 ## Reference and coverage
 
 [Upstream revision](https://github.com/utxostack/ckb-bitcoin-spv-contracts/tree/94f5606bf3a80c201dc1bd341d739c32c1a29198) · [Entry source](https://github.com/utxostack/ckb-bitcoin-spv-contracts/blob/94f5606bf3a80c201dc1bd341d739c32c1a29198/contracts/ckb-bitcoin-spv-type-lock/src/entry.rs) · [Entry history](https://github.com/utxostack/ckb-bitcoin-spv-contracts/commits/94f5606bf3a80c201dc1bd341d739c32c1a29198/contracts/ckb-bitcoin-spv-type-lock/src/entry.rs)

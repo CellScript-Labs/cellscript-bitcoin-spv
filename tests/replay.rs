@@ -90,6 +90,10 @@ fn case(name: &'static str, accept: bool) -> Case {
 }
 
 fn fixture(elf: &[u8], c: Case) -> Value {
+    with_args(elf, c, Bytes::new(), false)
+}
+
+fn with_args(elf: &[u8], c: Case, args: Bytes, extra: bool) -> Value {
     eprintln!("{}", c.name);
     let mut ctx = Context::new_with_deterministic_rng();
     let helper = ctx.deploy_cell(ALWAYS_SUCCESS.clone());
@@ -97,9 +101,9 @@ fn fixture(elf: &[u8], c: Case) -> Value {
     let input_lock = ctx.build_script(&helper, c.lock_args.clone().into()).unwrap();
     let output_lock =
         if c.different_lock { ctx.build_script(&helper, Bytes::from_static(b"other")).unwrap() } else { input_lock.clone() };
-    let ty = ctx.build_script(&code, Bytes::new()).unwrap();
+    let ty = ctx.build_script(&code, args).unwrap();
     let mut builder = TransactionBuilder::default();
-    for i in 0..c.inputs.max(1) {
+    for i in 0..(c.inputs + usize::from(extra)).max(1) {
         let cell = packed::CellOutput::new_builder()
             .lock(input_lock.clone())
             .type_((i < c.inputs).then(|| ty.clone()).pack())
@@ -108,7 +112,7 @@ fn fixture(elf: &[u8], c: Case) -> Value {
         let previous = ctx.create_cell(cell, c.before.clone().into());
         builder = builder.input(packed::CellInput::new_builder().previous_output(previous).build());
     }
-    for i in 0..c.outputs.max(1) {
+    for i in 0..(c.outputs + usize::from(extra)).max(1) {
         let output = packed::CellOutput::new_builder()
             .lock(output_lock.clone())
             .type_((i < c.outputs).then(|| ty.clone()).pack())
@@ -164,4 +168,61 @@ fn scenarios() -> Vec<Case> {
         ..case(name, accept)
     })
     .collect()
+}
+
+#[test]
+fn lifecycle_against_original() {
+    let program = cellscript::compile_file_with_entry_action(
+        "src/lifecycle.cell",
+        cellscript::CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() },
+        "verify",
+    )
+    .unwrap();
+    program.validate().unwrap();
+    let translated = cellscript::strip_vm_abi_trailer(&program.artifact_bytes);
+    let original = std::fs::read("target/upstream.elf").unwrap();
+    let mut rows = Vec::new();
+    // case, group inputs, group outputs, clients, flags, args length, reference exit
+    for (name, inputs, outputs, clients, flags, length, exit) in [
+        ("destroy", 4, 0, 3, 0, 34, 0),
+        ("destroy-signet", 4, 0, 3, 64, 34, 0),
+        ("destroy-testnet", 4, 0, 3, 128, 34, 0),
+        ("destroy-info-only", 1, 0, 0, 0, 34, 0),
+        ("destroy-missing-client", 3, 0, 3, 0, 34, 47),
+        ("destroy-extra-client", 5, 0, 3, 0, 34, 47),
+        ("destroy-max-count-short", 1, 0, 255, 0, 34, 47),
+        ("reset", 4, 4, 3, 128, 34, 0),
+        ("reset-low-bits", 4, 4, 3, 191, 34, 0),
+        ("reset-three", 3, 3, 2, 128, 34, 0),
+        ("reset-mainnet", 4, 4, 3, 0, 34, 16),
+        ("reset-signet", 4, 4, 3, 64, 34, 16),
+        ("reset-signet-high", 4, 4, 3, 127, 34, 16),
+        ("reset-other", 4, 4, 3, 192, 34, 16),
+        ("reset-excess", 5, 5, 3, 128, 34, 16),
+        ("reset-unequal", 4, 3, 3, 128, 34, 16),
+        ("args-short", 4, 0, 3, 0, 33, 4),
+        ("args-long", 4, 0, 3, 0, 35, 4),
+        ("create-count-only", 0, 3, 3, 0, 34, 32),
+        ("update-empty-data", 2, 2, 1, 128, 34, 48),
+        ("reorg-empty-data", 3, 3, 3, 128, 34, 65),
+    ] {
+        let mut args = vec![0x51; 32];
+        args.extend([clients, flags]);
+        args.resize(length, 0);
+        let run = |elf: &[u8]| {
+            let mut test = case(name, exit == 0);
+            test.inputs = inputs;
+            test.outputs = outputs;
+            with_args(elf, test, Bytes::copy_from_slice(&args), true)["cellscript"].clone()
+        };
+        let reference = run(&original);
+        assert_eq!(reference["exit"], exit, "{name}");
+        let candidate = run(translated);
+        assert_eq!(reference["tx_bytes"], candidate["tx_bytes"]);
+        rows.push(json!({"case":name, "inputs":inputs, "outputs":outputs, "args":hex::encode(&args),
+            "upstream":reference, "cellscript":candidate}));
+    }
+    std::fs::write("target/lifecycle.json", serde_json::to_string_pretty(&rows).unwrap() + "\n").unwrap();
+    let recorded = std::fs::read_to_string("docs/lifecycle.json").unwrap();
+    assert_eq!(serde_json::from_str::<Value>(&recorded).unwrap(), json!(rows));
 }

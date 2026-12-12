@@ -5,7 +5,7 @@ use sha2::{Digest, Sha256};
 use std::fs;
 
 fn main() {
-    for name in ["main"] {
+    for name in ["main", "lifecycle"] {
         let src = format!("src/{name}.cell");
         let file = Utf8Path::new("target/artifacts").join(format!("{name}.elf"));
         let opts = CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() };

@@ -1,0 +1,22 @@
+module bitcoin_spv::lifecycle;
+
+// A serialized CKB Script has 53 bytes before args. SpvTypeArgs is
+// a 32-byte unique id, the client count and the chain flags.
+action verify() {
+    let first = source::group_input(0);
+    let inputs = ckb::cell_count(first);
+    let outputs = ckb::cell_count(source::group_output(0));
+    require inputs > 0;
+    require ckb::cell_type_size(first) == 87;
+    let cells = ckb::cell_type_u8(first, 85) + 1;
+    require inputs == cells;
+    if outputs > 0 {
+        // Reset covers every client plus the info cell on testnet.
+        // Two inputs belong to the update operation even on testnet.
+        require inputs == outputs;
+        require inputs > 2;
+        let flags = ckb::cell_type_u8(first, 86);
+        require flags >= 128;
+        require flags < 192;
+    }
+}

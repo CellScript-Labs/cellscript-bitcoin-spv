@@ -1,6 +1,6 @@
 # Bitcoin SPV Contracts in CellScript
 
-**Experimental research.** A partial translation with 12 CellScript CKB-VM scenarios. Paired original-binary replay is outstanding. Do not use these artifacts to control funds.
+**Experimental research.** Destruction and testnet reset with 21 paired Type cases and 12 isolated dispatch cases. Do not use these artifacts to control funds.
 
 | Reference | Identity |
 | --- | --- |
@@ -22,18 +22,17 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
-The Type group dispatches creation, destruction, client and info updates, partial reorganization or a testnet-only full reset. Fixtures project client count, decoded testnet membership and operation as three bytes. Counts come from actual CKB groups.
+[Lifecycle Type](src/lifecycle.cell) · [Paired results](docs/LIFECYCLE.md) · [Dispatch study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
 
-[CellScript source](src/main.cell) · [Original entry](https://github.com/utxostack/ckb-bitcoin-spv-contracts/blob/94f5606bf3a80c201dc1bd341d739c32c1a29198/contracts/ckb-bitcoin-spv-type-lock/src/entry.rs) · [Evidence and limits](docs/EQUIVALENCE.md) · [CellScript feedback](CELLSCRIPT_FEEDBACK.md)
-
-The experiment checks dispatch, creation count and destruction count. It does not validate the Type ID, ordering, bootstrap, flags encoding, Bitcoin headers, difficulty, chain work, inclusion proofs, client rotation or ownership paths.
+The lifecycle program checks actual Script arguments and group counts. It rejects operations outside destruction and testnet reset. Bootstrap, client rotation, Bitcoin header verification and chain reorganization are outstanding.
 
 ## Reproduce
 
-On Linux x86-64, install Git, Bash, Rust via rustup, a C toolchain and standard build tools. The first run needs network access.
+On Linux x86-64, install Git, Bash, Rust via rustup, curl, xz, Clang, LLVM tools and standard build tools. The first run needs network access.
 
 ```bash
 rustup toolchain install 1.97.1 --profile minimal
+rustup toolchain install 1.76.0 --profile minimal --target riscv64imac-unknown-none-elf
 ./scripts/check.sh
 ```
 
