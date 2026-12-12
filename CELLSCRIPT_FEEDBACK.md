@@ -14,6 +14,10 @@ A downstream Rust consumer enabling only `vm-runner` with default features disab
 
 See the [unfiled issue candidate and minimal reproducer](https://github.com/CellScript-Labs/cellscript-ickb/blob/main/docs/ISSUE_NATIVE_FEATURES.md). Test the supported library feature combinations in isolation and gate CLI-only imports consistently. The same build configuration is used by all ten initial projects.
 
+### Compiler follow-up · 2026-12-12
+
+The failure remains reproducible on this repository's compiler pin. Local compiler change `af72b53ec` separates the CLI from the native library and adds a standalone VM feature check. A separate Rust consumer with default features disabled compiled with `vm-runner` alone and could reference the compiled ProtocolBundle checker. The native feature matrix and the host build of the WASM feature passed. Recheck at a published revision before retiring the compatibility entry.
+
 ## Exit compatibility inventory · Medium · Open
 
 Run `./scripts/check.sh` with compiler `1f465296` and the pinned dependencies. Inspect the [paired observations](docs/lifecycle.json) for the [translated entry](src/lifecycle.cell). For example, `destroy-missing-client` returns 47 upstream and 5 in the translation. A client using the upstream numeric error table would need a stable way to distinguish these failures. All 21 verdicts agree, but 14 of 14 rejections have different numbers. The translated dispatch and validation guards share the same failure exit. These rows include unsupported modes with deliberately incomplete inputs.
