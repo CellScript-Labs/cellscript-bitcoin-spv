@@ -1,5 +1,7 @@
 # Destruction and testnet reset
 
+This page covers the original standalone subset. The [five-path client](CLIENT.md) and [signed trials](SIGNED_NODE.md) use another entry.
+
 [Lifecycle Type](../src/lifecycle.cell) reads the original 34-byte [SpvTypeArgs](https://github.com/ckb-cell/ckb-bitcoin-spv/blob/6c3f3d1aa8c109bd1e52b5beb2ed40c5a9c2e949/verifier/schemas/types.mol) from the first group input. The 32-byte unique ID is part of the grouping identity. Its creation is outside this program. The next byte counts clients. The [chain classifier](https://github.com/ckb-cell/ckb-bitcoin-spv/blob/6c3f3d1aa8c109bd1e52b5beb2ed40c5a9c2e949/verifier/src/types/core.rs) selects testnet when the top two bits of the final byte are 10.
 
 In the [reference dispatch](https://github.com/utxostack/ckb-bitcoin-spv-contracts/blob/94f5606bf3a80c201dc1bd341d739c32c1a29198/contracts/ckb-bitcoin-spv-type-lock/src/entry.rs), destruction consumes the info Cell and all clients with no remaining group outputs. Reset requires the same complete group on each side, more than two inputs and testnet flags. Both operations are count-based. Two inputs and two outputs always select update. The translation rejects other operations, including valid creation, update and reorganization transactions. The three controls with malformed state only check rejection.

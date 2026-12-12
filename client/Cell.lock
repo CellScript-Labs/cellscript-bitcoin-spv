@@ -1,0 +1,16 @@
+version = 5
+schema = "cellscript-lock-v0.30-single-package-coordinate-v1"
+resolver_model = "single-package-coordinate-v1"
+
+[package]
+edition = "2027"
+name = "bitcoin-spv-client"
+version = "0.1.0"
+source_hash = "aff2ad221ed6a162a2b090f78973117ca6db3d856878a0b03c096db17b3e8248"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[root]
+manifest_digest = "sha256:f4030b3076dff8f34aab712dc74ca8fa46aa2a0d95c79d5c12ed141d8d47c385"
+
+[dependencies]

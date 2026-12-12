@@ -2,7 +2,7 @@
 
 ## Evidence boundary · High · Open
 
-Run ./scripts/check.sh and examine [21 pairs](docs/lifecycle.json). Eight strict ProofPlan records pass for the subset. Missing evidence includes full bootstrap and update semantics, both assurance modes and a signed node replay. See [lifecycle limits](docs/LIFECYCLE.md).
+Run ./scripts/check.sh and examine [21 pairs](docs/lifecycle.json). Eight strict ProofPlan records pass for the subset. The [additional 25 client pairs](docs/CLIENT.md) and [signed trial](docs/SIGNED_NODE.md) cover five paths with a trusted upstream verifier. Native bootstrap and update semantics and both assurance modes remain open. See [lifecycle limits](docs/LIFECYCLE.md).
 
 Track these as integration gaps. No compiler defect is inferred from an unfinished protocol. Resolve them with generic role and witness bindings and compare against actual reference executions. Record each compiler change separately from the protocol revision.
 
@@ -40,3 +40,15 @@ Rows below are one-based positions in the paired array. Only differing exits are
 | 19 | `create-count-only` | 32 | 5 |
 | 20 | `update-empty-data` | 48 | 5 |
 | 21 | `reorg-empty-data` | 65 | 5 |
+
+## Dynamic EXEC position · Medium · Fixed locally, open at public pin
+
+On `1f465296` run `./scripts/check.sh` and inspect `target/artifacts/client.elf.meta.json`. Search for `exec-process-replacement`. The detail names `CellDep#0` and the access lists a numeric zero alongside `provenance.index.kind = dynamic` and binding `position`. The [client](client/src/main.cell) searches for the verifier by hash. In [the comparison](tests/support/client.rs) the verifier is at index 1 on bootstrap and index 2 on the normal update. Index 0 holds the parent. A static zero misstates what is executed. Preserve the binding in every consumer and reject conflicting representations.
+
+Recompiling this package against the local development tree of `5ee88b677` with only `vm-runner` produced schema 80, `CellDep#$position` and a single `provenance.index` selector. The independent checker passed. All 28 runtime access records had selector provenance, strict issues remained zero, the effect summary matched and the 6,496-byte ELF was identical to the public build. Runtime proof records moved from 24 to 27 across these compiler revisions. The original version remains pinned for public reproduction.
+
+## Mixed client costs and exits · Medium · Open
+
+With compiler `1f465296` run `./scripts/check.sh` and compare [the 25 pairs](docs/client.json). Interleaved, BadTip, BadWidth, BadClientId, MainnetReset and Partial all return 5 in CellScript. The reference codes in that order are 33, 37, 39, 40, 16 and 47. The eleven other rejections preserve the external verifier codes. Preserve both error origins in generic tooling.
+
+Bootstrap, update and reorganization require a second executable and add 106,951, 116,630 and 118,161 cycles in the three [example rows](docs/CLIENT.md). The deployment retains the full Rust program. Some work repeats because the external code rechecks the parent predicates. This integration cost is measured on one compiler. It does not demonstrate a compiler regression. Investigate narrower generic proof adapters and report costs by generation before attributing overhead to lowering.

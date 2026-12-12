@@ -1,6 +1,6 @@
 # Bitcoin SPV Contracts in CellScript
 
-**Experimental research.** Destruction and testnet reset with 21 paired Type cases and 12 isolated dispatch cases. Do not use these artifacts to control funds.
+**Experimental research.** Five operation paths with a trusted Rust verifier, 25 new paired cases and 14 signed state transitions. Do not use these artifacts to control funds.
 
 | Reference | Identity |
 | --- | --- |
@@ -22,9 +22,11 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
-[Lifecycle Type](src/lifecycle.cell) · [Paired results](docs/LIFECYCLE.md) · [Dispatch study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
+[Client comparison](docs/CLIENT.md) · [Signed local chain](docs/SIGNED_NODE.md) · [Lifecycle Type](src/lifecycle.cell) · [Paired results](docs/LIFECYCLE.md) · [Dispatch study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
 
-The lifecycle program checks actual Script arguments and group counts. It rejects operations outside destruction and testnet reset. Bootstrap, client rotation, Bitcoin header verification and chain reorganization are outstanding.
+The [client](client/src/main.cell) implements group dispatch, initial layout, testnet reset and destruction. It invokes the full pinned Rust program for creation, updates and reorganization, including all Bitcoin proofs. The translated code dependency and signing identity change. The seven transitions on each arm include both mainnet Bitcoin headers and testnet3 genesis on an isolated CKB chain. Competing forks and live Bitcoin synchronization remain open.
+
+The earlier two-operation program retains its separate 21 pairs. The initial dispatch projection has 12 isolated examples. Each corpus uses its own assumptions. See [header provenance and license](NOTICE.md).
 
 ## Reproduce
 
@@ -36,4 +38,4 @@ rustup toolchain install 1.76.0 --profile minimal --target riscv64imac-unknown-n
 ./scripts/check.sh
 ```
 
-The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). See [handover notes](docs/HANDOVER.md) before changing a pin.
+The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). The additional [client rows](docs/client.json), [lifecycle rows](docs/lifecycle.json) and saved [receipts](docs/signed.json) are also checked. Run `./scripts/node.sh` with the [node prerequisites](docs/SIGNED_NODE.md#reproduce) for a fresh signed trial. See [handover notes](docs/HANDOVER.md) before changing a pin.

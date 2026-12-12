@@ -1,6 +1,6 @@
 # Bitcoin SPV Contracts evidence · 2026-12-12
 
-This page covers the initial dispatch projection. See [the lifecycle comparison](LIFECYCLE.md) for original-ELF replay.
+This page covers the initial dispatch projection. See [the lifecycle comparison](LIFECYCLE.md) for original-ELF replay. The subsequent [client study](CLIENT.md) and [signed node trials](SIGNED_NODE.md) have distinct coverage and trust assumptions.
 
 ## Reference and coverage
 
@@ -30,4 +30,4 @@ The stack measurement is maximum displacement after argv setup. Touched memory c
 
 The experiment checks dispatch, creation count and destruction count. It does not validate the Type ID, ordering, bootstrap, flags encoding, Bitcoin headers, difficulty, chain work, inclusion proofs, client rotation or ownership paths.
 
-The independent checker admits structural artifact evidence. Strict ProofPlan issue counts are metadata checks. Review context reads, lifecycle effects and process effects in `target/artifacts/*.elf.meta.json`. No Developer or Architect ProtocolBundle acceptance, signed node run, production authorization, audit or mainnet identity is claimed. A new ELF can change the code hash, Script group identity, dependency path and signing message. A synthetic script hash is fixture-specific. See the [handover checklist](HANDOVER.md).
+The independent checker admits structural artifact evidence. Strict ProofPlan issue counts are metadata checks. Review context reads, lifecycle effects and process effects in `target/artifacts/*.elf.meta.json`. This projection makes no claim of Developer or Architect ProtocolBundle acceptance, signed execution of the projection, production authorization, audit or mainnet identity is claimed. A new ELF can change the code hash, Script group identity, dependency path and signing message. A synthetic script hash is fixture-specific. See the [handover checklist](HANDOVER.md).

@@ -226,3 +226,8 @@ fn lifecycle_against_original() {
     let recorded = std::fs::read_to_string("docs/lifecycle.json").unwrap();
     assert_eq!(serde_json::from_str::<Value>(&recorded).unwrap(), json!(rows));
 }
+
+#[path = "support/client.rs"]
+mod client;
+#[path = "../src/vectors.rs"]
+mod vectors;

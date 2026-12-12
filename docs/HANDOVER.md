@@ -6,6 +6,10 @@
 4. Before any migration, check the exact deployed Lock and Type identities, data encoding, argument lengths, witness fields, code dependencies and live Cell selection. Require both Developer and Architect acceptance and signed transactions on a pinned local CKB node. Neither mainnet deployment nor replacement is authorized here.
 5. Keep [feedback](../CELLSCRIPT_FEEDBACK.md), [evidence](EQUIVALENCE.md), original notices, author history and unresolved items with the repository. Any access grant, transfer or change in long-term ownership requires authorization from both parties.
 
+## Replay the client
+
+Run [the isolated node trial](SIGNED_NODE.md#reproduce). Preserve the node revision, binary SHA-256, three header fixtures, verifier identity, expected receipts and exact chain assumptions. Check the recorded block status and regenerate the deterministic [Type measurements](CLIENT.md) separately. A change to the upstream binary requires reviewing the verifier declaration, both literal hashes in the client, the package lock, driver pin and transaction dependencies together. An upstream migration changes the reference arm, the delegated code and possibly the new parent identity.
+
 ## Composition to validate
 
 Bind the info and client Cells by exact positions and identities. Use the new state as a dependency only after it is committed. A consuming protocol must identify which chain and proof the selected output authenticates.
