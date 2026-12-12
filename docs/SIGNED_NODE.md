@@ -26,4 +26,4 @@ Follow [the prerequisites](../README.md). Use `./scripts/check.sh` to rebuild bo
 
 For a fresh trial, install the CKB build prerequisites including Rust 1.95.0, CMake, Clang and system development tools. Run `./scripts/node.sh`. An absolute `CKB_BIN` may point to a prebuilt binary from [the pinned source](../node/ckb.rev). The driver checks its version and records the binary SHA-256. The script prints the local evidence directory and runs a separate check on the new receipts. Public CI runs the saved checks and VM comparisons. A new chain is a local integration step.
 
-The trial covers the selected states and the declared external verifier. Developer and Architect admission, independent native Bitcoin proof verification, RGB++ composition and production migration remain open.
+The trial covers the selected states and the declared external verifier. [Developer and Architect admission](../research/mixed-bundle/) now cover the separate mapped deployments. Independent native Bitcoin proof verification, RGB++ composition and production migration remain open.

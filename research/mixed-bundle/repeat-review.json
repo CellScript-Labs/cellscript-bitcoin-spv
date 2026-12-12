@@ -1,0 +1,489 @@
+[
+  {
+    "architect": "independent",
+    "bytes": 1528,
+    "compiler_artifacts": 1,
+    "developer": "compiled-source",
+    "members": [
+      [
+        "output",
+        0
+      ],
+      [
+        "output",
+        1
+      ],
+      [
+        "output",
+        2
+      ],
+      [
+        "output",
+        3
+      ]
+    ],
+    "recipe": {
+      "actions": {
+        "mainnet_headers-created": {
+          "entry": {
+            "entry": {
+              "kind": "action",
+              "name": "verify"
+            },
+            "location": "output",
+            "port": "out0",
+            "script": {
+              "args": "0xb36bfc31b8ee04b10cfac0455b6683e305f13165b96fb68d050ccd91114679d80300",
+              "code_hash": "0xcf724ffcc28c0a503f10817b44e07f79e7ed4506d536a5b17949e4fbf2e5d802",
+              "hash_type": "data2"
+            },
+            "script_role": "type"
+          },
+          "inputs": [
+            "in0"
+          ],
+          "outputs": [
+            "out0",
+            "out1",
+            "out2",
+            "out3"
+          ]
+        }
+      },
+      "roots": [
+        "mainnet_headers-created"
+      ]
+    },
+    "sha256": "26f557d92a9374a03672af144bd7b818578205cec4116e0d40d6e1be4a0f5fce",
+    "stale_commitments_rejected_per_mode": 1,
+    "step": "mainnet_headers-created",
+    "transaction": "0xb147cbcdf039785d1654534c761087d2d9548091c607cd0726398ff52ce6a166",
+    "witness_bytes": [
+      173
+    ],
+    "wrong_script_rejected": true
+  },
+  {
+    "architect": "independent",
+    "bytes": 1087,
+    "compiler_artifacts": 1,
+    "developer": "compiled-source",
+    "members": [
+      [
+        "input",
+        0
+      ],
+      [
+        "input",
+        1
+      ],
+      [
+        "output",
+        0
+      ],
+      [
+        "output",
+        1
+      ]
+    ],
+    "recipe": {
+      "actions": {
+        "mainnet_headers-updated": {
+          "entry": {
+            "entry": {
+              "kind": "action",
+              "name": "verify"
+            },
+            "location": "input",
+            "port": "in0",
+            "script": {
+              "args": "0xb36bfc31b8ee04b10cfac0455b6683e305f13165b96fb68d050ccd91114679d80300",
+              "code_hash": "0xcf724ffcc28c0a503f10817b44e07f79e7ed4506d536a5b17949e4fbf2e5d802",
+              "hash_type": "data2"
+            },
+            "script_role": "type"
+          },
+          "inputs": [
+            "in0",
+            "in1"
+          ],
+          "outputs": [
+            "out0",
+            "out1"
+          ]
+        }
+      },
+      "roots": [
+        "mainnet_headers-updated"
+      ]
+    },
+    "sha256": "695ce06b1e859f71ada527630a3be3fe8199118e2844ae89d2e7e5261d10f691",
+    "stale_commitments_rejected_per_mode": 2,
+    "step": "mainnet_headers-updated",
+    "transaction": "0x0a5fbbcc56f34a88d198a281229e6d7c1b0a6fc3c4e616534598e7fc1ef75cc4",
+    "witness_bytes": [
+      261,
+      0
+    ],
+    "wrong_script_rejected": true
+  },
+  {
+    "architect": "independent",
+    "bytes": 1528,
+    "compiler_artifacts": 1,
+    "developer": "compiled-source",
+    "members": [
+      [
+        "input",
+        0
+      ],
+      [
+        "input",
+        1
+      ],
+      [
+        "input",
+        2
+      ],
+      [
+        "output",
+        0
+      ],
+      [
+        "output",
+        1
+      ],
+      [
+        "output",
+        2
+      ]
+    ],
+    "recipe": {
+      "actions": {
+        "mainnet_headers-reorganized": {
+          "entry": {
+            "entry": {
+              "kind": "action",
+              "name": "verify"
+            },
+            "location": "input",
+            "port": "in0",
+            "script": {
+              "args": "0xb36bfc31b8ee04b10cfac0455b6683e305f13165b96fb68d050ccd91114679d80300",
+              "code_hash": "0xcf724ffcc28c0a503f10817b44e07f79e7ed4506d536a5b17949e4fbf2e5d802",
+              "hash_type": "data2"
+            },
+            "script_role": "type"
+          },
+          "inputs": [
+            "in0",
+            "in1",
+            "in2"
+          ],
+          "outputs": [
+            "out0",
+            "out1",
+            "out2"
+          ]
+        }
+      },
+      "roots": [
+        "mainnet_headers-reorganized"
+      ]
+    },
+    "sha256": "4d7ca87bc2fc55578a7c24d63b97c8927f2b2fd79f04da85562721cd69c81eb4",
+    "stale_commitments_rejected_per_mode": 3,
+    "step": "mainnet_headers-reorganized",
+    "transaction": "0x1d10f707f98bca76bab1df27c90f54530634b995ce7cba531d1f31dc0e9d4ad3",
+    "witness_bytes": [
+      341,
+      0,
+      0
+    ],
+    "wrong_script_rejected": true
+  },
+  {
+    "architect": "independent",
+    "bytes": 544,
+    "compiler_artifacts": 1,
+    "developer": "compiled-source",
+    "members": [
+      [
+        "input",
+        0
+      ],
+      [
+        "input",
+        1
+      ],
+      [
+        "input",
+        2
+      ],
+      [
+        "input",
+        3
+      ]
+    ],
+    "recipe": {
+      "actions": {
+        "mainnet_headers-destroyed": {
+          "entry": {
+            "entry": {
+              "kind": "action",
+              "name": "verify"
+            },
+            "location": "input",
+            "port": "in0",
+            "script": {
+              "args": "0xb36bfc31b8ee04b10cfac0455b6683e305f13165b96fb68d050ccd91114679d80300",
+              "code_hash": "0xcf724ffcc28c0a503f10817b44e07f79e7ed4506d536a5b17949e4fbf2e5d802",
+              "hash_type": "data2"
+            },
+            "script_role": "type"
+          },
+          "inputs": [
+            "in0",
+            "in1",
+            "in2",
+            "in3"
+          ],
+          "outputs": [
+            "out0"
+          ]
+        }
+      },
+      "roots": [
+        "mainnet_headers-destroyed"
+      ]
+    },
+    "sha256": "9debdbd770221b8f57809b0036f798c17b510820b4c03f57e5bbba257df7ba01",
+    "stale_commitments_rejected_per_mode": 4,
+    "step": "mainnet_headers-destroyed",
+    "transaction": "0xcd197278ed090026c395da8aba45e6e7fb5b34fdf8e8295683c67b4b4cc936cc",
+    "witness_bytes": [
+      85,
+      0,
+      0,
+      0
+    ],
+    "wrong_script_rejected": true
+  },
+  {
+    "architect": "independent",
+    "bytes": 1528,
+    "compiler_artifacts": 1,
+    "developer": "compiled-source",
+    "members": [
+      [
+        "output",
+        0
+      ],
+      [
+        "output",
+        1
+      ],
+      [
+        "output",
+        2
+      ],
+      [
+        "output",
+        3
+      ]
+    ],
+    "recipe": {
+      "actions": {
+        "testnet_genesis-created": {
+          "entry": {
+            "entry": {
+              "kind": "action",
+              "name": "verify"
+            },
+            "location": "output",
+            "port": "out0",
+            "script": {
+              "args": "0x98983f45b34962367211c62108ca6cde254d6a372d85bf7b4501b33b32d9a3f00380",
+              "code_hash": "0xcf724ffcc28c0a503f10817b44e07f79e7ed4506d536a5b17949e4fbf2e5d802",
+              "hash_type": "data2"
+            },
+            "script_role": "type"
+          },
+          "inputs": [
+            "in0"
+          ],
+          "outputs": [
+            "out0",
+            "out1",
+            "out2",
+            "out3"
+          ]
+        }
+      },
+      "roots": [
+        "testnet_genesis-created"
+      ]
+    },
+    "sha256": "27316daeac1d69d374d6dd5cac2e797b8769393f48675b1adc38359490dd2303",
+    "stale_commitments_rejected_per_mode": 1,
+    "step": "testnet_genesis-created",
+    "transaction": "0x840962ddae6ee21b11f4556344a0bf081c1aea0f6924a05c2d3d8eef474bf5de",
+    "witness_bytes": [
+      173
+    ],
+    "wrong_script_rejected": true
+  },
+  {
+    "architect": "independent",
+    "bytes": 1559,
+    "compiler_artifacts": 1,
+    "developer": "compiled-source",
+    "members": [
+      [
+        "input",
+        0
+      ],
+      [
+        "input",
+        1
+      ],
+      [
+        "input",
+        2
+      ],
+      [
+        "input",
+        3
+      ],
+      [
+        "output",
+        0
+      ],
+      [
+        "output",
+        1
+      ],
+      [
+        "output",
+        2
+      ],
+      [
+        "output",
+        3
+      ]
+    ],
+    "recipe": {
+      "actions": {
+        "testnet_genesis-reset": {
+          "entry": {
+            "entry": {
+              "kind": "action",
+              "name": "verify"
+            },
+            "location": "input",
+            "port": "in0",
+            "script": {
+              "args": "0x98983f45b34962367211c62108ca6cde254d6a372d85bf7b4501b33b32d9a3f00380",
+              "code_hash": "0xcf724ffcc28c0a503f10817b44e07f79e7ed4506d536a5b17949e4fbf2e5d802",
+              "hash_type": "data2"
+            },
+            "script_role": "type"
+          },
+          "inputs": [
+            "in0",
+            "in1",
+            "in2",
+            "in3"
+          ],
+          "outputs": [
+            "out0",
+            "out1",
+            "out2",
+            "out3"
+          ]
+        }
+      },
+      "roots": [
+        "testnet_genesis-reset"
+      ]
+    },
+    "sha256": "eef9e35db4e8a2f57caac3d30323b549d39c9aacabc65ac22f8717363a8705ef",
+    "stale_commitments_rejected_per_mode": 4,
+    "step": "testnet_genesis-reset",
+    "transaction": "0x2e4042296ddc7f0064037aca9b89c1724ac5740747de9c96a1b13cd7163d2ff2",
+    "witness_bytes": [
+      85,
+      0,
+      0,
+      0
+    ],
+    "wrong_script_rejected": true
+  },
+  {
+    "architect": "independent",
+    "bytes": 544,
+    "compiler_artifacts": 1,
+    "developer": "compiled-source",
+    "members": [
+      [
+        "input",
+        0
+      ],
+      [
+        "input",
+        1
+      ],
+      [
+        "input",
+        2
+      ],
+      [
+        "input",
+        3
+      ]
+    ],
+    "recipe": {
+      "actions": {
+        "testnet_genesis-destroyed": {
+          "entry": {
+            "entry": {
+              "kind": "action",
+              "name": "verify"
+            },
+            "location": "input",
+            "port": "in0",
+            "script": {
+              "args": "0x98983f45b34962367211c62108ca6cde254d6a372d85bf7b4501b33b32d9a3f00380",
+              "code_hash": "0xcf724ffcc28c0a503f10817b44e07f79e7ed4506d536a5b17949e4fbf2e5d802",
+              "hash_type": "data2"
+            },
+            "script_role": "type"
+          },
+          "inputs": [
+            "in0",
+            "in1",
+            "in2",
+            "in3"
+          ],
+          "outputs": [
+            "out0"
+          ]
+        }
+      },
+      "roots": [
+        "testnet_genesis-destroyed"
+      ]
+    },
+    "sha256": "0a5bef5b64e2a21e726de65bde4e1a6293b8016571665490fcfb45676dd218a8",
+    "stale_commitments_rejected_per_mode": 4,
+    "step": "testnet_genesis-destroyed",
+    "transaction": "0x3ea3323e249c4b5df3f947dc63e8a640c551a409a9dabfc8bff8c934f8fd26c3",
+    "witness_bytes": [
+      85,
+      0,
+      0,
+      0
+    ],
+    "wrong_script_rejected": true
+  }
+]

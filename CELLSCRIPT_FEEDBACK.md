@@ -1,8 +1,18 @@
 # CellScript feedback · Bitcoin SPV Contracts
 
+## Proof and wallet placement · High · Verified boundary
+
+Run [the two-mode replay](research/mixed-bundle/) at `c4a998a86`. The wallet and Type retain the same table at slot 0, including the output-type payload in the applicable operations. The creation entry binds output 0. Later steps bind input 0. Reset and destruction operate without the external verifier dependency. Both modes reject 19 stale commitments per run. Derive placement from the exact current group, including a group with only outputs.
+
+Both saved deployments and the independent local rerun preserve the authorization bytes. Binding a physical position and preserving the old proof leave foreign verification with the actual deployed programs. Keep #144 and #145 scoped to explicit placement and coverage.
+
+## CLI digest deprecation · Low · Reproduced on the public dependency
+
+The receipt build in `research/mixed-bundle/verify.sh` with the pinned public tool dependency `1f465296` emits a deprecation warning at `src/cli/commands.rs:1402` for `GenericArray::as_slice`. Both builds and receipt checks succeed. Use a slice reference directly when updating this CLI check and retain the existing digest test.
+
 ## Evidence boundary · High · Open
 
-Run ./scripts/check.sh and examine [21 pairs](docs/lifecycle.json). Eight strict ProofPlan records pass for the subset. The [additional 25 client pairs](docs/CLIENT.md) and [signed trial](docs/SIGNED_NODE.md) cover five paths with a trusted upstream verifier. Native bootstrap and update semantics and both assurance modes remain open. See [lifecycle limits](docs/LIFECYCLE.md).
+Run ./scripts/check.sh and examine [21 pairs](docs/lifecycle.json). Eight strict ProofPlan records pass for the subset. The [additional 25 client pairs](docs/CLIENT.md) and [signed trial](docs/SIGNED_NODE.md) cover five paths with a trusted upstream verifier. Both assurance modes now cover the separate mapped deployments. Independent native bootstrap and update semantics remain open. See [lifecycle limits](docs/LIFECYCLE.md).
 
 Track these as integration gaps. No compiler defect is inferred from an unfinished protocol. Resolve them with generic role and witness bindings and compare against actual reference executions. Record each compiler change separately from the protocol revision.
 

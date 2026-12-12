@@ -14,4 +14,4 @@ Run [the isolated node trial](SIGNED_NODE.md#reproduce). Preserve the node revis
 
 Bind the info and client Cells by exact positions and identities. Use the new state as a dependency only after it is committed. A consuming protocol must identify which chain and proof the selected output authenticates.
 
-This is a design constraint for future ProtocolBundle and Recipe replay. No signed bundle or cross-protocol composition is claimed.
+[The two-mode replay](../research/mixed-bundle/) binds the selected signed transactions on two deployments. A direct pairing between the translated SPV client and the RGB++ time Lock still requires a separate identity and proof review.
