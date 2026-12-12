@@ -1,5 +1,7 @@
 # Bitcoin SPV Contracts in CellScript
 
+[Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
+
 **Experimental research.** Five operation paths with a trusted Rust verifier, 25 new paired cases and 14 signed state transitions. Do not use these artifacts to control funds.
 
 **[0.40 Failure ABI experiment](research/failure-abi/)** · 46/46 paired verdicts and numeric exits agree, including 31 rejections. The public baseline below remains pinned for independent reproduction.
