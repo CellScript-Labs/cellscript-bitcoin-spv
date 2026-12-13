@@ -23,7 +23,7 @@ cp "$root/target/upstream.elf" target/
 cp "$root/target/mixed-review/program.elf" "target/artifacts/client.elf"
 git apply --unidiff-zero --check "$lab/node.patch"
 git apply --unidiff-zero "$lab/node.patch"
-for record in "$lab/signed.json" "$root/research/mixed-bundle/repeat.json"; do
+for record in "$lab/signed.json" "$root/research/mixed-bundle/repeat.json" "$root/research/mixed-bundle/current.json"; do
     cp "$record" docs/signed.json
     cargo test --locked --manifest-path node/Cargo.toml -- --test-threads=1 | tee target/receipt.log
     grep -Fq 'test result: ok. 2 passed; 0 failed;' target/receipt.log

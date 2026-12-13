@@ -82,3 +82,7 @@ The [shared issue candidate](https://github.com/CellScript-Labs/cellscript-cobui
 Compare a partial destruction (47), reset outside testnet (16) and incorrect initial tip (37). Preserve adjacency before data validation. Checking the first error in arbitrary combinations still needs additional upstream vectors.
 
 **Performance and maintenance.** Lifecycle adds 472 ELF bytes, 128 stack bytes and 838 accepted cycles in aggregate. The client adds 8 ELF bytes and 16 stack bytes while saving 5,008 accepted cycles. The strict no-increase target remains open. Measure each new precondition separately before claiming zero overhead. Use the [commands and raw data](research/failure-abi/README.md) to repeat the comparison. The ordinary build cannot run the development comparison until its compiler is available independently.
+
+## 0.40 signed replay · b52e7e278 · Verified scope
+
+Run the [signed study](research/mixed-bundle/) with the pinned compiler and SDK. Twenty-one signed state transitions from three deployments reproduce byte for byte. Both modes reject all 19 stale commitments per deployment. Bitcoin proof validation remains in the original verifier. This result covers completed transactions. It leaves automatic signing and untested compositions open.

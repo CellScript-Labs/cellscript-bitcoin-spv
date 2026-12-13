@@ -8,7 +8,10 @@ const fresh = only ? repeat : option
 const dir = fresh ? 'target/fresh-review' : 'target/mixed-review'
 const ledger = json(fresh || 'research/failure-abi/signed.json')
 const archived = json('research/mixed-bundle/evidence.json')
-const rows = fresh ? json(only ? 'research/mixed-bundle/repeat-review.json' : `${dir}/evidence.json`) : archived
+const current = fresh === 'research/mixed-bundle/current.json'
+const saved = current ? 'research/mixed-bundle/current-review.json' : 'research/mixed-bundle/repeat-review.json'
+const rows = fresh ? json(only ? saved : `${dir}/evidence.json`) : archived
+const previous = json('research/mixed-bundle/repeat-review.json')
 assert.equal(rows.length, 7)
 for (const [i, r] of rows.entries()) {
   const [group, step] = r.step.split('-')
@@ -29,6 +32,10 @@ for (const [i, r] of rows.entries()) {
     assert.notEqual(archived[i].transaction, r.transaction)
     assert.notEqual(archived[i].sha256, r.sha256)
     assert.deepEqual(archived[i].witness_bytes, r.witness_bytes)
+  }
+  if (current) {
+    assert.notEqual(previous[i].transaction, r.transaction)
+    assert.notEqual(previous[i].sha256, r.sha256)
   }
   if (only) continue
   const meta = json(`${dir}/metadata.json`)

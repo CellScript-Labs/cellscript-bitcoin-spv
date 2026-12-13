@@ -15,9 +15,11 @@ cargo build --locked --manifest-path "$lab/Cargo.toml" --example cellc
 cargo run --locked --manifest-path "$lab/Cargo.toml"
 cmp "$lab/evidence.json" target/mixed-review/evidence.json
 node "$lab/check.mjs"
-cargo run --locked --manifest-path "$lab/Cargo.toml" -- "$lab/repeat.json"
-cmp "$lab/repeat-review.json" target/fresh-review/evidence.json
-node "$lab/check.mjs" "$lab/repeat.json"
+for name in repeat current; do
+    cargo run --locked --manifest-path "$lab/Cargo.toml" -- "$lab/$name.json"
+    cmp "$lab/$name-review.json" target/fresh-review/evidence.json
+    node "$lab/check.mjs" "$lab/$name.json"
+done
 log=$(mktemp "$PWD/target/verification.XXXXXXXX")
 "$lab/verify.sh" "$@" | tee "$log"
 if [[ ${1:-} == --live ]]; then
