@@ -1,0 +1,36 @@
+module bitcoin_spv::operation;
+
+// Three projected bytes carry the decoded client count, testnet flag and operation.
+// 1 create, 2 destroy, 3 update, 4 reorg, 5 testnet reset.
+pub action verify() {
+    let first = source::input(0);
+    require witness::size(first) == 3;
+    let cells = witness::byte(first, 0) + 1;
+    let testnet = witness::byte(first, 1);
+    let op = witness::byte(first, 2);
+    require testnet <= 1;
+    let inputs = ckb::cell_count(source::group_input(0));
+    let outputs = ckb::cell_count(source::group_output(0));
+    if inputs == 0 {
+        require op == 1;
+        require outputs >= 4;
+        require outputs == cells;
+    } else if outputs == 0 {
+        require op == 2;
+        require inputs == cells;
+    } else {
+        require inputs == outputs;
+        if inputs == 2 {
+            require op == 3;
+        } else {
+            require inputs > 2;
+            if inputs < cells {
+                require op == 4;
+            } else {
+                require inputs == cells;
+                require testnet == 1;
+                require op == 5;
+            }
+        }
+    }
+}

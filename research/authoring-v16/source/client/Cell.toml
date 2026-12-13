@@ -1,0 +1,25 @@
+[package]
+name = "bitcoin-spv-client"
+edition = "2027"
+cellscript_version = "=0.33.0-alpha.2"
+version = "0.1.0"
+entry = "src/main.cell"
+
+[dependencies]
+
+[build]
+target = "riscv64-elf"
+target_profile = "ckb"
+
+[[deploy.ckb.trusted_external_verifiers]]
+schema = "cellscript-trusted-external-verifier-v1"
+name = "spv-operations"
+scope = "action:verify"
+operation = "exec"
+adapter = "u8-args-v1"
+code_hash = "43a40eaa3f3543c7ee319f9d8f096241c7d12e5988b4defc835bcbdfea8d98df"
+hash_type = "data"
+source_identity = "utxostack/ckb-bitcoin-spv-contracts 94f5606bf3a80c201dc1bd341d739c32c1a29198, ckb-bitcoin-spv-type-lock"
+applicability = "Create, update and reorganization of the executing SPV Type group"
+trust_basis = "Pinned Rust reference with ckb-bitcoin-spv-verifier 6c3f3d1, rebuilt by scripts/reference.sh"
+guarantees = ["Complete reference validation of creation, update or reorganization, including Bitcoin proofs"]

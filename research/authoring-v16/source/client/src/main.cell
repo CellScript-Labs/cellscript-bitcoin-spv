@@ -1,0 +1,77 @@
+module bitcoin_spv::client;
+
+// Creation has one info cell and at least three sequential clients.
+// Check absolute adjacency, since group indices alone hide interleaving.
+fn check_layout(total: u64) -> bool {
+    if total < 4 { return false; }
+    let current = ckb::current_script_hash();
+    let outputs = ckb::cell_count(source::output(0));
+    let mut seen: u64 = 0;
+    for i in 0..outputs {
+        let cell = source::output(i);
+        if ckb::cell_has_type(cell) {
+            if ckb::cell_type_hash(cell) == current {
+                if seen == 0 {
+                    if ckb::cell_data_size(cell) != 1 { return false; }
+                    if ckb::cell_data_u8(cell, 0) != 0 { return false; }
+                } else {
+                    if ckb::cell_data_size(cell) != 113 { return false; }
+                    if ckb::cell_data_u8(cell, 0) + 1 != seen { return false; }
+                }
+                seen += 1;
+                if seen == total { return true; }
+            } else {
+                if seen != 0 { return false; }
+            }
+        } else {
+            if seen != 0 { return false; }
+        }
+    }
+    return false;
+}
+
+pub action verify() {
+    let inputs = ckb::cell_count(source::group_input(0));
+    let outputs = ckb::cell_count(source::group_output(0));
+    if inputs == 0 {
+        let first = source::group_output(0);
+        require ckb::cell_type_size(first) == 87;
+        require outputs == ckb::cell_type_u8(first, 85) + 1;
+        require check_layout(outputs);
+    } else {
+        let first = source::group_input(0);
+        require ckb::cell_type_size(first) == 87;
+        let cells = ckb::cell_type_u8(first, 85) + 1;
+        if outputs == 0 {
+            require inputs == cells;
+            return;
+        }
+        require inputs == outputs;
+        require inputs >= 2;
+        // Two pairs always select update, even with testnet flags.
+        if inputs > 2 {
+            if inputs == cells {
+                let flags = ckb::cell_type_u8(first, 86);
+                require flags >= 128;
+                require flags < 192;
+                return;
+            }
+            require inputs < cells;
+        }
+    }
+
+    // The pinned program checks Type ID, bootstrap and Bitcoin state proofs.
+    // It receives the original group, arguments and witnesses through EXEC.
+    let verifier = Hash::from_bytes(b"\x43\xa4\x0e\xaa\x3f\x35\x43\xc7\xee\x31\x9f\x9d\x8f\x09\x62\x41\xc7\xd1\x2e\x59\x88\xb4\xde\xfc\x83\x5b\xcb\xdf\xea\x8d\x98\xdf");
+    let count = ckb::cell_count(source::cell_dep(0));
+    let mut position = count;
+    for i in 0..count {
+        if ckb::cell_data_hash_field(source::cell_dep(i)) == verifier {
+            position = i;
+            break;
+        }
+    }
+    require position < count;
+    ckb::trusted_exec_cell_dep_u8_args(position, Hash::from_bytes(b"\x43\xa4\x0e\xaa\x3f\x35\x43\xc7\xee\x31\x9f\x9d\x8f\x09\x62\x41\xc7\xd1\x2e\x59\x88\xb4\xde\xfc\x83\x5b\xcb\xdf\xea\x8d\x98\xdf"), 1, 49, 0, 0, 0);
+    require false;
+}

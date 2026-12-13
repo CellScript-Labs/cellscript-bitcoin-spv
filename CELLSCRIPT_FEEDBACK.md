@@ -1,5 +1,9 @@
 # CellScript feedback · Bitcoin SPV Contracts
 
+## Authoring v16 · Migration evidence
+
+All 3 selected entries retained their ELF and EffectFacts digests. Rebuild the package interface, typed evidence and scheduling sidecars together. See the [pinned comparison and reproduction](research/authoring-v16/README.md). The scheduler now requires instance binding. Preserve the historical compiler pin when replaying earlier evidence.
+
 ## Proof and wallet placement · High · Verified boundary
 
 Run [the two-mode replay](research/mixed-bundle/) at `c4a998a86`. The wallet and Type retain the same table at slot 0, including the output-type payload in the applicable operations. The creation entry binds output 0. Later steps bind input 0. Reset and destruction operate without the external verifier dependency. Both modes reject 19 stale commitments per run. Derive placement from the exact current group, including a group with only outputs.
