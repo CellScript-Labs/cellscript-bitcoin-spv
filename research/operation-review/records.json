@@ -1,0 +1,41 @@
+[
+  {
+    "entry": "client-verify",
+    "sha256": "697f396033a251b4b35196edadace56958382f18aafea91bb03e95a0b77b1371",
+    "bytes": 6496,
+    "artifact": "ca68f0c6c218512a605ef2791c9c0c51a65fc85fc4c90bea84ee653ee4789153",
+    "sameAsMigration": true,
+    "bytesDelta": 0,
+    "plans": 27,
+    "plan": "2b0b498f5131f986e7510cb53d0f8b5627b119d32b3ed77ebdb9b2920e3d4319",
+    "sites": [],
+    "passed": 10,
+    "skipped": 2
+  },
+  {
+    "entry": "src_lifecycle.cell-verify",
+    "sha256": "457d69f54f469a23006ac0fa30536f53653609023d3b56c638394f813def9a5f",
+    "bytes": 2448,
+    "artifact": "b5436e85ecfb8ef6368ae38a80135f5afa986fc23cfa465efc3855b5a2718146",
+    "sameAsMigration": true,
+    "bytesDelta": 0,
+    "plans": 8,
+    "plan": "a3a3a861edfa955ddf7eb2c8d76b99990f26a52abd576d0476c6f87e7c0b3414",
+    "sites": [],
+    "passed": 10,
+    "skipped": 2
+  },
+  {
+    "entry": "src_main.cell-verify",
+    "sha256": "b52aa07fe6bb2885f2d90e4eaeb0cbc4f1735edd37a3128888ba79b295ebf511",
+    "bytes": 2696,
+    "artifact": "b1bb4ef8b7f0e4c6059f86758e25b4062ce572090ab8974ef5dfba7160de6154",
+    "sameAsMigration": true,
+    "bytesDelta": 0,
+    "plans": 9,
+    "plan": "3243fef150226f05e0208edf0da91166d82feb40aad2784d95cda599a30ea2b8",
+    "sites": [],
+    "passed": 10,
+    "skipped": 2
+  }
+]
