@@ -1,5 +1,7 @@
 # Bitcoin SPV Contracts in CellScript
 
+[Signed replay on 0.40](research/checked-v17/) covers 3 entries and 75 proof records in each admission mode. Both modes passed 30 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
+
 **[0.40 default build](docs/DEFAULT.md)** · 46 paired numeric exits match, including 31 rejections. [Signed SDK replay](research/mixed-bundle/)
 
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.

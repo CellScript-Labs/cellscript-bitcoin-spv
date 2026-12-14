@@ -1,0 +1,56 @@
+[
+  {
+    "path": "client",
+    "kind": "action",
+    "name": "verify",
+    "entry": "client-verify",
+    "scope": "bitcoin-spv",
+    "bytes": 6184,
+    "elf": "f9522aec104b25ab05830cd2a1d1ed2d841b9786c68a1011579417c7068c65b6",
+    "effects": "37c8cd58efc7fe794513de9e3fc9cd8be4e10f1278e15debec00e41be8090092",
+    "plans": 45,
+    "proof": "26fab20a3e8e6638c7c2a734cf2714e53a895f266d166a42f199b39f62052b7a",
+    "selectors": "364231a4b00437117eb5e09ccb067b95863552e9185e22d8ed8ef1653f0c2d69",
+    "tests": [
+      10,
+      0,
+      2
+    ]
+  },
+  {
+    "path": "src/lifecycle.cell",
+    "kind": "action",
+    "name": "verify",
+    "entry": "src_lifecycle.cell-verify",
+    "scope": "bitcoin-spv",
+    "bytes": 2576,
+    "elf": "3e501cffdafe5a05b9d8888ec8f0d55ef656873ecd79a65d192c85c42b37bf57",
+    "effects": "0aa484dfe518e13e9e00d063c03718d17a70d065f2d1beb7108b1496f332765b",
+    "plans": 21,
+    "proof": "4c37ec6a9564c95eed6c1905aa2a686644761251b1bb53177eeee011240b61cd",
+    "selectors": "34fd65922e34a9dbbe384fdf672f602012982826c44ac92c197680f931dda4cb",
+    "tests": [
+      10,
+      0,
+      2
+    ]
+  },
+  {
+    "path": "src/main.cell",
+    "kind": "action",
+    "name": "verify",
+    "entry": "src_main.cell-verify",
+    "scope": "bitcoin-spv",
+    "bytes": 2360,
+    "elf": "f87f42dee4c18caa54d4acadbd780478372e1fd9f7710119abeafc409b0ab480",
+    "effects": "2c7e8d4bd73c70af38b628f084f4671909148ae1067164b107c233dba5f3034d",
+    "plans": 9,
+    "proof": "3243fef150226f05e0208edf0da91166d82feb40aad2784d95cda599a30ea2b8",
+    "selectors": "8ea5f2423103b814b6da6d0e757b7dd26e14dc6b988c6144dc9c1516e9afa2e7",
+    "tests": [
+      10,
+      0,
+      2
+    ]
+  }
+]
