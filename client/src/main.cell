@@ -1,28 +1,28 @@
 module bitcoin_spv::client;
 
-// Creation has one info cell and at least three sequential clients.
-// Check absolute adjacency, since group indices alone hide interleaving.
-private fn check_layout(total: u64) -> bool {
-    if total < 4 { return false; }
+error ClientError {
+    Encoding = 4,
+    UnknownOperation = 16,
+    CreateNotEnoughCells = 32,
+    CreateShouldBeOrdered = 33,
+    CreateCellsCountNotMatched = 34,
+    CreateBadInfoCellData = 36,
+    CreateInfoIndexShouldBeZero = 37,
+    CreateBadClientCellData = 39,
+    CreateNewClientIsIncorrect = 40,
+    DestroyNotEnoughCells = 47,
+}
+
+// Count adjacent absolute outputs before reading any client data.
+fn contiguous(total: u64) -> bool {
     let current = ckb::current_script_hash();
     let outputs = ckb::cell_count(source::output(0));
     let mut seen: u64 = 0;
     for i in 0..outputs {
         let cell = source::output(i);
-        if ckb::cell_has_type(cell) {
-            if ckb::cell_type_hash(cell) == current {
-                if seen == 0 {
-                    if ckb::cell_data_size(cell) != 1 { return false; }
-                    if ckb::cell_data_u8(cell, 0) != 0 { return false; }
-                } else {
-                    if ckb::cell_data_size(cell) != 113 { return false; }
-                    if ckb::cell_data_u8(cell, 0) + 1 != seen { return false; }
-                }
-                seen += 1;
-                if seen == total { return true; }
-            } else {
-                if seen != 0 { return false; }
-            }
+        if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == current {
+            seen += 1;
+            if seen == total { return true; }
         } else {
             if seen != 0 { return false; }
         }
@@ -30,33 +30,41 @@ private fn check_layout(total: u64) -> bool {
     return false;
 }
 
-public action verify() {
+pub action verify() {
     let inputs = ckb::cell_count(source::group_input(0));
     let outputs = ckb::cell_count(source::group_output(0));
     if inputs == 0 {
         let first = source::group_output(0);
-        require ckb::cell_type_size(first) == 87;
-        require outputs == ckb::cell_type_u8(first, 85) + 1;
-        require check_layout(outputs);
+        require ckb::cell_type_size(first) == 87 else ClientError::Encoding;
+        require outputs >= 4 else ClientError::CreateNotEnoughCells;
+        require contiguous(outputs) else ClientError::CreateShouldBeOrdered;
+        require outputs == ckb::cell_type_u8(first, 85) + 1 else ClientError::CreateCellsCountNotMatched;
+        require ckb::cell_data_size(first) == 1 else ClientError::CreateBadInfoCellData;
+        require ckb::cell_data_u8(first, 0) == 0 else ClientError::CreateInfoIndexShouldBeZero;
+        for i in 1..outputs {
+            let client = source::group_output(i);
+            require ckb::cell_data_size(client) == 113 else ClientError::CreateBadClientCellData;
+            require ckb::cell_data_u8(client, 0) + 1 == i else ClientError::CreateNewClientIsIncorrect;
+        }
     } else {
         let first = source::group_input(0);
-        require ckb::cell_type_size(first) == 87;
+        require ckb::cell_type_size(first) == 87 else ClientError::Encoding;
         let cells = ckb::cell_type_u8(first, 85) + 1;
         if outputs == 0 {
-            require inputs == cells;
+            require inputs == cells else ClientError::DestroyNotEnoughCells;
             return;
         }
-        require inputs == outputs;
-        require inputs >= 2;
+        require inputs == outputs else ClientError::UnknownOperation;
+        require inputs >= 2 else ClientError::UnknownOperation;
         // Two pairs always select update, even with testnet flags.
         if inputs > 2 {
             if inputs == cells {
                 let flags = ckb::cell_type_u8(first, 86);
-                require flags >= 128;
-                require flags < 192;
+                require flags >= 128 else ClientError::UnknownOperation;
+                require flags < 192 else ClientError::UnknownOperation;
                 return;
             }
-            require inputs < cells;
+            require inputs < cells else ClientError::UnknownOperation;
         }
     }
 

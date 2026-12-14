@@ -165,13 +165,13 @@ fn verify(report: &Value) -> Result<()> {
             ensure!(checks.as_object().context("checks")?.len() == (if main { 16 } else { 9 }) + usize::from(mixed));
             let create = "Outputs[0].Type";
             let spend = "Inputs[0].Type";
-            for (label, code) in [("id", 35), ("info", if mixed { 5 } else { 37 }), ("client", 40), ("height", 105), ("pow", 106)] {
+            for (label, code) in [("id", 35), ("info", 37), ("client", 40), ("height", 105), ("pow", 106)] {
                 rejected(&checks[label], create, &hash, code)?;
             }
             if mixed {
                 rejected(&checks["delegate"], create, &hash, 5)?;
             }
-            rejected(&checks["partial"], spend, &hash, if mixed { 5 } else { 47 })?;
+            rejected(&checks["partial"], spend, &hash, 47)?;
             for label in ["unsigned_create", "unsigned_destroy"] {
                 rejected(&checks[label], "Inputs[0].Lock", SECP, -2)?;
             }
@@ -179,14 +179,9 @@ fn verify(report: &Value) -> Result<()> {
                 for label in ["unsigned_reorg", "unsigned_update"] {
                     rejected(&checks[label], "Inputs[0].Lock", SECP, -2)?;
                 }
-                for (label, code) in [
-                    ("reset", if mixed { 5 } else { 16 }),
-                    ("missing_tip", 55),
-                    ("discontinuous", 106),
-                    ("mmr", 114),
-                    ("work", 64),
-                    ("fork", 79),
-                ] {
+                for (label, code) in
+                    [("reset", 16), ("missing_tip", 55), ("discontinuous", 106), ("mmr", 114), ("work", 64), ("fork", 79)]
+                {
                     rejected(&checks[label], spend, &hash, code)?;
                 }
             } else {

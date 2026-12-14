@@ -1,5 +1,7 @@
 # Witness handling and review
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-bitcoin-spv/blob/213a5f788133258b73ce1e15c7be669191260dae/docs/WITNESS.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 [Recorded layouts](witness.json) · [Executable checks](../tests/witness.rs) · [Signed transactions](SIGNED_NODE.md) · [Feedback](../CELLSCRIPT_FEEDBACK.md)
 
 ## This implementation

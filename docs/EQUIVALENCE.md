@@ -1,5 +1,7 @@
 # Bitcoin SPV Contracts evidence · 2026-12-12
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-bitcoin-spv/blob/213a5f788133258b73ce1e15c7be669191260dae/docs/EQUIVALENCE.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 This page covers the initial dispatch projection. See [the lifecycle comparison](LIFECYCLE.md) for original-ELF replay. The subsequent [client study](CLIENT.md) and [signed node trials](SIGNED_NODE.md) have distinct coverage and trust assumptions.
 
 ## Reference and coverage

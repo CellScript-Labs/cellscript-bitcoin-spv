@@ -1,5 +1,7 @@
 # Signed SPV state transitions
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-bitcoin-spv/blob/213a5f788133258b73ce1e15c7be669191260dae/docs/SIGNED_NODE.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 [Recorded receipts](signed.json) · [driver](../node/src/main.rs) · [offline checks](../node/src/receipts.rs) · [client scope and costs](CLIENT.md)
 
 An isolated CKB 0.207.0 integration chain at [f7fa443](https://github.com/nervosnetwork/ckb/tree/f7fa4436737756f97a24e254f22c13a36316ecea) runs both arms with a disposable secp256k1 key. Bitcoin mainnet and testnet refer only to the supplied headers. All CKB transactions use the local chain.

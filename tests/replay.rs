@@ -218,6 +218,7 @@ fn lifecycle_against_original() {
         let reference = run(&original);
         assert_eq!(reference["exit"], exit, "{name}");
         let candidate = run(translated);
+        assert_eq!(candidate["exit"], reference["exit"], "{name}");
         assert_eq!(reference["tx_bytes"], candidate["tx_bytes"]);
         rows.push(json!({"case":name, "inputs":inputs, "outputs":outputs, "args":hex::encode(&args),
             "upstream":reference, "cellscript":candidate}));

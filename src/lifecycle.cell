@@ -1,22 +1,47 @@
 module bitcoin_spv::lifecycle;
 
-// A serialized CKB Script has 53 bytes before args. SpvTypeArgs is
-// a 32-byte unique id, the client count and the chain flags.
-action verify() {
+error LifecycleError {
+    Encoding = 4,
+    UnknownOperation = 16,
+    CreateNotEnoughCells = 32,
+    DestroyNotEnoughCells = 47,
+    UpdateInputInfoNotFound = 48,
+    ReorgInputMalformed = 65,
+}
+
+// This entry only admits destroy and testnet reset. Code 5 remains the
+// refusal for recognized operations outside this partial implementation.
+pub action verify() {
     let first = source::group_input(0);
     let inputs = ckb::cell_count(first);
     let outputs = ckb::cell_count(source::group_output(0));
-    require inputs > 0;
-    require ckb::cell_type_size(first) == 87;
-    let cells = ckb::cell_type_u8(first, 85) + 1;
-    require inputs == cells;
-    if outputs > 0 {
-        // Reset covers every client plus the info cell on testnet.
-        // Two inputs belong to the update operation even on testnet.
-        require inputs == outputs;
-        require inputs > 2;
-        let flags = ckb::cell_type_u8(first, 86);
-        require flags >= 128;
-        require flags < 192;
+    if inputs == 0 {
+        require ckb::cell_type_size(source::group_output(0)) == 87 else LifecycleError::Encoding;
+        require outputs >= 4 else LifecycleError::CreateNotEnoughCells;
+        require false;
+        return;
     }
+    require ckb::cell_type_size(first) == 87 else LifecycleError::Encoding;
+    let cells = ckb::cell_type_u8(first, 85) + 1;
+    if outputs == 0 {
+        require inputs == cells else LifecycleError::DestroyNotEnoughCells;
+        return;
+    }
+    require inputs == outputs else LifecycleError::UnknownOperation;
+    if inputs == 2 {
+        require ckb::cell_data_size(first) == 1 || ckb::cell_data_size(source::group_input(1)) == 1
+            else LifecycleError::UpdateInputInfoNotFound;
+        require false;
+        return;
+    }
+    require inputs > 2 else LifecycleError::UnknownOperation;
+    if inputs < cells {
+        let width = ckb::cell_data_size(first);
+        require width == 1 || width == 113 else LifecycleError::ReorgInputMalformed;
+        require false;
+        return;
+    }
+    require inputs == cells else LifecycleError::UnknownOperation;
+    let flags = ckb::cell_type_u8(first, 86);
+    require flags >= 128 && flags < 192 else LifecycleError::UnknownOperation;
 }

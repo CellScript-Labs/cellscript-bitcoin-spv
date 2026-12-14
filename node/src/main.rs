@@ -182,7 +182,7 @@ impl Experiment<'_> {
         controls.insert("id".into(), invalid(bad, Some(&bootstrap), "wrong bootstrap identity", create, 35)?);
         let mut bad = tx.clone();
         bad["outputs_data"][0] = json!("0x01");
-        controls.insert("info".into(), invalid(bad, Some(&bootstrap), "wrong initial tip", create, if self.mixed { 5 } else { 37 })?);
+        controls.insert("info".into(), invalid(bad, Some(&bootstrap), "wrong initial tip", create, 37)?);
         let mut bad = tx.clone();
         let mut wrong = initial[2].clone();
         wrong[1] ^= 1;
@@ -219,10 +219,10 @@ impl Experiment<'_> {
             vec!["0x".into(); 3],
             vec![],
         )?;
-        controls.insert("partial".into(), invalid(partial, None, "partial destruction", spend, if self.mixed { 5 } else { 47 })?);
+        controls.insert("partial".into(), invalid(partial, None, "partial destruction", spend, 47)?);
         let mut out = json!({"created":created});
         let inputs = if main {
-            controls.insert("reset".into(), invalid(reset, None, "reset outside testnet", spend, if self.mixed { 5 } else { 16 })?);
+            controls.insert("reset".into(), invalid(reset, None, "reset outside testnet", spend, 16)?);
             let tip = committed_transaction_hash(&created)?;
             let mut deps = self.deps(true)?;
             deps.insert(1, dep(tip, 1));

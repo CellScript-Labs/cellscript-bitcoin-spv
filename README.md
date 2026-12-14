@@ -1,12 +1,14 @@
 # Bitcoin SPV Contracts in CellScript
 
+**[0.40 default build](docs/DEFAULT.md)** · 46 paired numeric exits match, including 31 rejections. [Signed SDK replay](research/mixed-bundle/)
+
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
 
-**[Signed SPV lifecycle in both ProtocolBundle modes](research/mixed-bundle/)** · Seven state transitions reproduced byte for byte on two local deployments. Bitcoin verification retains its pinned external code.
+**[Signed SPV lifecycle in both ProtocolBundle modes](research/mixed-bundle/)** · Seven state transitions reproduced byte for byte on three local deployments. Bitcoin verification retains its pinned external code.
 
-**Experimental research.** Five operation paths with a trusted Rust verifier, 25 new paired cases and 14 signed state transitions. Do not use these artifacts to control funds.
+**Experimental research.** Five operation paths with a trusted Rust verifier, 25 client pairs and 21 signed state transitions. Do not use these artifacts to control funds.
 
-**[0.40 Failure ABI experiment](research/failure-abi/)** · 46/46 paired verdicts and numeric exits agree, including 31 rejections. The public baseline below remains pinned for independent reproduction.
+**[0.40 Failure ABI experiment](research/failure-abi/)** · 46/46 paired verdicts and numeric exits agree, including 31 rejections. The default build now uses these errors.
 
 | Reference | Identity |
 | --- | --- |
@@ -14,7 +16,7 @@
 | Original authors | Boyu Yang, KK11, EthanYuan, Chengxing Yuan and the SPV contributors · [Full upstream history](https://github.com/utxostack/ckb-bitcoin-spv-contracts/commits/94f5606bf3a80c201dc1bd341d739c32c1a29198) |
 | Upstream license | MIT, copyright 2024 Boyu Yang |
 | New implementation | [MIT](LICENSE) · [Attribution and scope](NOTICE.md) |
-| Compiler | [CellScript `1f465296`](https://github.com/CellScript-Labs/CellScript/commit/1f465296582894c0269e890a6fd05c8f9fc1e1b8), Edition 2027, authoring v14 |
+| Compiler | [CellScript `246a0694`](https://github.com/CellScript-Labs/CellScript/commit/246a0694582619ed54f2f2d2f53d1fc730713fe9), Edition 2027, authoring v16 |
 
 ## Maintainer Invitation
 
@@ -38,12 +40,14 @@ The earlier two-operation program retains its separate 21 pairs. The initial dis
 
 ## Reproduce
 
+Use a full Git clone and Node 22.18 or newer with npm for the signed SDK replay.
+
 On Linux x86-64, install Git, Bash, Rust via rustup, curl, xz, Clang, LLVM tools and standard build tools. The first run needs network access.
 
 ```bash
 rustup toolchain install 1.97.1 --profile minimal
 rustup toolchain install 1.76.0 --profile minimal --target riscv64imac-unknown-none-elf
-./scripts/check.sh
+./research/mixed-bundle/replay.sh
 ```
 
 The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). The additional [client rows](docs/client.json), [lifecycle rows](docs/lifecycle.json) and saved [receipts](docs/signed.json) are also checked. Run `./scripts/node.sh` with the [node prerequisites](docs/SIGNED_NODE.md#reproduce) for a fresh signed trial. See [handover notes](docs/HANDOVER.md) before changing a pin.

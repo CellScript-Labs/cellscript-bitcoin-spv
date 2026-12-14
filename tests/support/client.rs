@@ -230,8 +230,7 @@ fn client_pairs() {
         assert_eq!(a["witnesses_sha256"], b["witnesses_sha256"]);
         let native = matches!(case, Reset | MainnetReset | Destroy | Partial);
         assert_eq!(a["tx_bytes"].as_u64().unwrap() + if native { 0 } else { 37 }, b["tx_bytes"]);
-        let expected = if b["generations"].as_array().unwrap().len() == 1 && exit != 0 { 5 } else { exit };
-        assert_eq!(b["exit"], expected, "{case:?}");
+        assert_eq!(b["exit"], exit, "{case:?}");
         rows.push(json!({"case":case,"upstream":a,"cellscript":b}));
     }
     let missing = run(translated, Some(&original), NoVerifier, false);

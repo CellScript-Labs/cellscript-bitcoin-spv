@@ -1,6 +1,6 @@
 {
   "upstream": "94f5606bf3a80c201dc1bd341d739c32c1a29198",
-  "compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "compiler": "246a0694582619ed54f2f2d2f53d1fc730713fe9",
   "files": {
     "signed.json": {
       "/cellscript/deployment": {
@@ -32,7 +32,7 @@
             "output_type": 84
           }
         ],
-        "sha256": "4c731229e37b9839b9206c76532fbe177499ad14d354bc060ca1a80daf3730a7"
+        "sha256": "e5d4e14f32f96229c05b9873676f0efcd75d80a1e82ea13e3c4ed8126ba3a394"
       },
       "/cellscript/mainnet_headers/destroyed": {
         "input_count": 4,
@@ -70,7 +70,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "9bcfe9849fe45a686b4fa9afa58449e80bdcee404fef900b3fcb9c6f57b5740c"
+        "sha256": "a31b696e6efd9ef90b4e518a7ff1a1c4c777b625b9e2bd7b278aa13d8e0371b4"
       },
       "/cellscript/mainnet_headers/reorganized": {
         "input_count": 3,
@@ -107,7 +107,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "f34ee59086f99b0738782d9467a51a0e39bc416f266f67818bccd22af871e905"
+        "sha256": "f1d82fe68aabed30299d8a6f33a0c8a4ba33c2a52e4587c26101c3aae76839f0"
       },
       "/cellscript/mainnet_headers/updated": {
         "input_count": 2,
@@ -138,7 +138,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "27f6397996016ef659293166222aa8be43a611e80ee056384d380c5616852604"
+        "sha256": "cb475e42ea552b69b3a3ad86f4001825c151c9b789d6f4f8af728e1445ed5e46"
       },
       "/cellscript/testnet_genesis/created": {
         "input_count": 1,
@@ -164,7 +164,7 @@
             "output_type": 84
           }
         ],
-        "sha256": "d08070942454c750d6c97127df5f5be1d7c48246fe67da5ce5f57c832d405c03"
+        "sha256": "81a8413615c56bb299ed522a7f2f46525c8b5dbe2b55ae8c3990d14eb6d71db1"
       },
       "/cellscript/testnet_genesis/destroyed": {
         "input_count": 4,
@@ -202,7 +202,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "90890450dfb50f5e0ae73e52ada04668a78d5dd65243dacb5a5491fd338458ad"
+        "sha256": "578169861ca169ff12985ebaf8d613c7b604e60e9c7cbc66a3c6348f2e148418"
       },
       "/cellscript/testnet_genesis/reset": {
         "input_count": 4,
@@ -245,7 +245,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "70a36f7124771fb9efa395a0673331f4d0039327a78ad1996156aec16432148e"
+        "sha256": "ac921190519cd6063d926d053afd801025c2a12e5b9768d6583175bcae0cc6ec"
       },
       "/original/deployment": {
         "input_count": 59,
@@ -276,7 +276,7 @@
             "output_type": 84
           }
         ],
-        "sha256": "ae8d63697616afe62eb19a625dd76b8fb182e691d0db83e307305e48f85728f3"
+        "sha256": "1638ec36f733947531e151c3f5139066636615e140ad2f78b0e0437e82fc31eb"
       },
       "/original/mainnet_headers/destroyed": {
         "input_count": 4,
@@ -314,7 +314,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "813c067b6cfe0537da6b9a28b11263172e859a05abf0b7a2c6b636670faf6acc"
+        "sha256": "dc60c27d44001afc6d3beab28b3e44625b99cd02d26031ad65f1680cad6660c3"
       },
       "/original/mainnet_headers/reorganized": {
         "input_count": 3,
@@ -351,7 +351,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "f5c95e5ef630cc2feb766790a4e9ae1cac59e919df090011c37d0534638e6107"
+        "sha256": "b1b26aff9ca218bfa322e4db34f4e9c434eb36c577e034169dec44f758aedb4d"
       },
       "/original/mainnet_headers/updated": {
         "input_count": 2,
@@ -382,7 +382,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "941b6ccc440d619a8673a8dcc57a53b09e30022f4206f2785e21fc2707b5f6fd"
+        "sha256": "dcafdc33325388c48f4ac25496b1239837aafc2d67d84eacd24fa9f4e9fc7cb5"
       },
       "/original/testnet_genesis/created": {
         "input_count": 1,
@@ -408,7 +408,7 @@
             "output_type": 84
           }
         ],
-        "sha256": "886afd6144ce831ec6ae4cc092b44809e8ca4c4a3cb7a54942396313ad8889de"
+        "sha256": "f80f07a0c72a10ce50c0a396a577ae9c85850ea11e601abd66c460195e4a1a17"
       },
       "/original/testnet_genesis/destroyed": {
         "input_count": 4,
@@ -446,7 +446,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "a2cb0db9ce7781a4efd9e1c721f4ce5e1e7fb4eaa0be53fd7f30ca94fc5f6c39"
+        "sha256": "d0c7128ce98ded2baa9d96bae40dd68d0ef384fa3f3f08967ab16b5f05b1abd6"
       },
       "/original/testnet_genesis/reset": {
         "input_count": 4,
@@ -489,7 +489,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "c2fff2c9bb892623d0bf126ae06475d2c971a41162a1a1836c802bf775549100"
+        "sha256": "a430078bb684850089e5d6fa487ffc21a6c6a9a17710de89a7ae23987d4e33b9"
       }
     }
   }

@@ -1,5 +1,7 @@
 # Destruction and testnet reset
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-bitcoin-spv/blob/213a5f788133258b73ce1e15c7be669191260dae/docs/LIFECYCLE.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 This page covers the original standalone subset. The [five-path client](CLIENT.md) and [signed trials](SIGNED_NODE.md) use another entry.
 
 [Lifecycle Type](../src/lifecycle.cell) reads the original 34-byte [SpvTypeArgs](https://github.com/ckb-cell/ckb-bitcoin-spv/blob/6c3f3d1aa8c109bd1e52b5beb2ed40c5a9c2e949/verifier/schemas/types.mol) from the first group input. The 32-byte unique ID is part of the grouping identity. Its creation is outside this program. The next byte counts clients. The [chain classifier](https://github.com/ckb-cell/ckb-bitcoin-spv/blob/6c3f3d1aa8c109bd1e52b5beb2ed40c5a9c2e949/verifier/src/types/core.rs) selects testnet when the top two bits of the final byte are 10.

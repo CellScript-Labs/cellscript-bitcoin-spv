@@ -1,5 +1,9 @@
 # CellScript feedback · Bitcoin SPV Contracts
 
+## Default build at [246a0694](compiler.rev)
+
+46 paired numeric exits match, including 31 rejections. See the [VM measurements and replay](docs/DEFAULT.md). Script size and cycle comparisons must include the extra dependency when the client delegates. Reset and destruction exercise the native path separately.
+
 ## Authoring v16 · Migration evidence
 
 All 3 selected entries retained their ELF and EffectFacts digests. Rebuild the package interface, typed evidence and scheduling sidecars together. See the [pinned comparison and reproduction](research/authoring-v16/README.md). The scheduler now requires instance binding. Preserve the historical compiler pin when replaying earlier evidence.

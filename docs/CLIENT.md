@@ -1,5 +1,7 @@
 # SPV client on five operation paths
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-bitcoin-spv/blob/213a5f788133258b73ce1e15c7be669191260dae/docs/CLIENT.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 [CellScript source](../client/src/main.cell) · [verifier contract](../client/Cell.toml) · [test cases](../tests/support/client.rs) · [measurements](client.json) · [signed transactions](SIGNED_NODE.md)
 
 The [upstream Type](https://github.com/utxostack/ckb-bitcoin-spv-contracts/blob/94f5606bf3a80c201dc1bd341d739c32c1a29198/contracts/ckb-bitcoin-spv-type-lock/src/entry.rs) groups inputs and outputs by the executing Script hash. The client package implements operation selection on those groups. It reads the 34-byte arguments in the serialized Type, including the client count and flags. The package uses the original state and witness formats.

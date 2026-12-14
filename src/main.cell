@@ -2,7 +2,7 @@ module bitcoin_spv::operation;
 
 // Three projected bytes carry the decoded client count, testnet flag and operation.
 // 1 create, 2 destroy, 3 update, 4 reorg, 5 testnet reset.
-action verify() {
+pub action verify() {
     let first = source::input(0);
     require witness::size(first) == 3;
     let cells = witness::byte(first, 0) + 1;

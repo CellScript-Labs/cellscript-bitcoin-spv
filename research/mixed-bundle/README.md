@@ -2,11 +2,11 @@
 
 ## 0.40 signed replay
 
-[Compiler b52e7e278](https://github.com/CellScript-Labs/CellScript/commit/b52e7e27804424cbd42f3ed31f51051c5a4ad73a) replaces [the earlier study pin](https://github.com/CellScript-Labs/CellScript/commit/c4a998a866828cec0de1178e6cda8c3317b345a0) for this replay. Twenty-one signed state transitions reproduce byte for byte. The [third deployment](current.json) uses a new local chain and fresh signatures. Its [seven projections](current-review.json) include a reorganisation and a testnet reset. Both modes reject all 19 stale commitments per deployment. Bitcoin proof validation remains in the original verifier. The signed archive and the original translation pin stay fixed. The signed-admission CI job fetches the two pinned dependencies and runs the full replay.
+Twenty-one signed state transitions reproduce byte for byte. The [third deployment](current.json) uses a new local chain and fresh signatures. Its [seven projections](current-review.json) include a reorganisation and a testnet reset. Both modes reject all 19 stale commitments per deployment. Bitcoin proof validation remains in the original verifier. The signed-admission CI job fetches the two pinned dependencies and runs the full replay.
 
 ## Scope
 
-Both ProtocolBundle modes reproduced seven signed state transitions from the [first deployment](../failure-abi/signed.json) and again from a [fresh local deployment](repeat.json) on CKB 0.207.0. Each round uses its own keys, OutPoints and signatures. Compare the [first materialization](evidence.json) with the [repeat](repeat-review.json). Developer compiles the source. Architect validates the ELF and sidecars independently. Each uses its own builder and checks the executable against the deployment.
+Both ProtocolBundle modes reproduced seven signed state transitions from the [first deployment](../../docs/signed.json) and again from a [fresh local deployment](repeat.json) on CKB 0.207.0. Each round uses its own keys, OutPoints and signatures. Compare the [first materialization](evidence.json) with the [repeat](repeat-review.json). Developer compiles the source. Architect validates the ELF and sidecars independently. Each uses its own builder and checks the executable against the deployment.
 
 | Vector | Stage | First Type member | Witness bytes in order | Transaction bytes |
 | --- | --- | --- | --- | ---: |
@@ -28,13 +28,12 @@ Both modes preserved every signed byte. Each rejected 19 stale slot commitments 
 
 [Offline receipt checks](../../node/src/receipts.rs) reconstruct the transactions, check deployment identities and signatures, and validate the recorded outcomes. Fresh local execution independently exercises the node and its rejection controls. The assurance report alone cannot attest block inclusion, foreign consensus or the behavior of a trusted child. These data do not establish an end-to-end pairing between the translated SPV and RGB++ clients.
 
-### Reproduce
+## Reproduce
 
-Use the [project prerequisites](../../README.md), Node 22.18 or later and a full clone including the [baseline](../failure-abi/baseline.rev). Supply Git checkouts containing the [compiler](compiler.rev) and [SDK](sdk.rev).
+Use a full clone, Node 22.18 or newer with npm and the [project prerequisites](../../README.md#reproduce). From the repository root, run
 
-```bash
-research/mixed-bundle/replay.sh /path/to/CellScript /path/to/ckb-sdk-rust
-CKB_BIN=/path/to/ckb research/mixed-bundle/replay.sh /path/to/CellScript /path/to/ckb-sdk-rust --live
+```sh
+./research/mixed-bundle/replay.sh
 ```
 
-The first command regenerates all three sets of archival projections, checks them against the saved results and verifies the receipts. The second also starts a local integration chain with the [pinned node revision](../../node/ckb.rev), verifies its new receipts and reconstructs their signed bytes in both modes. Fresh keys and costs vary. Public CI rebuilds the three deployments and also runs the public reference tests.
+The [default build](../../docs/DEFAULT.md) uses the [compiler](compiler.rev) and [SDK](sdk.rev) pinned here. The replay regenerates and compares the checked transactions.
