@@ -1,8 +1,8 @@
 # CellScript feedback · Bitcoin SPV Contracts
 
-## Default build at [246a0694](compiler.rev)
+## Default build at [ff66ab05](compiler.rev)
 
-46 paired numeric exits match, including 31 rejections. See the [VM measurements and replay](docs/DEFAULT.md). Script size and cycle comparisons must include the extra dependency when the client delegates. Reset and destruction exercise the native path separately.
+The [paired client](docs/PROOFS.md) preserves 66 numeric exits and witness digests. Named errors, source views and fixed wire sizes cover the state machine. The [proof adapter](verifier/proofs.rs) removes repeated full Type validation. Account for both code Cells and for the extra dependency on proof paths. The [SDK replay](research/mixed-bundle/) checks raw empty slots in both modes. Earlier findings below describe their respective compiler pins.
 
 ## Authoring v16 · Migration evidence
 
@@ -65,7 +65,7 @@ On `1f465296` run `./scripts/check.sh` and inspect `target/artifacts/client.elf.
 
 Recompiling this package against the local development tree of `5ee88b677` with only `vm-runner` produced schema 80, `CellDep#$position` and a single `provenance.index` selector. The independent checker passed. All 28 runtime access records had selector provenance, strict issues remained zero, the effect summary matched and the 6,496-byte ELF was identical to the public build. Runtime proof records moved from 24 to 27 across these compiler revisions. The original version remains pinned for public reproduction.
 
-## Mixed client costs and exits · Medium · Open
+## Historical mixed client costs and exits
 
 With compiler `1f465296` run `./scripts/check.sh` and compare [the 25 pairs](docs/client.json). Interleaved, BadTip, BadWidth, BadClientId, MainnetReset and Partial all return 5 in CellScript. The reference codes in that order are 33, 37, 39, 40, 16 and 47. The eleven other rejections preserve the external verifier codes. Preserve both error origins in generic tooling.
 

@@ -1,20 +1,12 @@
 # Bitcoin SPV Contracts in CellScript
 
-The default 0.40 build adds the [update Lock](src/update_lock.cell) alongside the client. [18 paired cases](docs/update-lock.json) cover matching and conflicting proofs, missing and malformed witnesses, conservation, arithmetic overflow and output Type restrictions. These isolated Lock comparisons are separate from the [signed client replay](docs/signed.json). Creation, update and reorganization still execute the pinned Rust verifier. See the [cost breakdown](docs/DEFAULT.md).
+The [CellScript client](client/src/main.cell) implements all five SPV state transitions. The [pinned proof engine](verifier/proofs.rs) handles Bitcoin bootstrap and header proofs. The [update Lock](src/update_lock.cell) is a separate entry.
 
-## Earlier studies
+* [Client results](docs/PROOFS.md) cover 66 matching exits, including 54 rejections. Three local runs confirmed 21 transactions per implementation and recorded 156 rejection checks in total.
+* [Signed SDK replay](research/mixed-bundle/) reconstructs the 21 translated transactions in both admission modes.
+* [Other measurements](docs/DEFAULT.md) include 18 isolated Lock comparisons and the earlier two-operation lifecycle study.
 
-[Signed replay on 0.40](research/checked-v17/) covers 3 entries and 75 proof records in each admission mode. Both modes passed 30 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
-
-**[0.40 default build](docs/DEFAULT.md)** · 46 paired numeric exits match, including 31 rejections. [Signed SDK replay](research/mixed-bundle/)
-
-[Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
-
-**[Signed SPV lifecycle in both ProtocolBundle modes](research/mixed-bundle/)** · Seven state transitions reproduced byte for byte on three local deployments. Bitcoin verification retains its pinned external code.
-
-**Experimental research.** Five operation paths with a trusted Rust verifier, 25 client pairs and 21 signed state transitions. Do not use these artifacts to control funds.
-
-**[0.40 Failure ABI experiment](research/failure-abi/)** · 46/46 paired verdicts and numeric exits agree, including 31 rejections. The default build now uses these errors.
+This is experimental software. The fixtures do not establish production equivalence.
 
 | Reference | Identity |
 | --- | --- |
@@ -36,11 +28,9 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
-[Witness handling and review](docs/WITNESS.md) · [Recorded layouts](docs/witness.json)
+[Recorded witness layouts](docs/witness.json) · [Receipts](docs/signed.json) · [Signed costs](docs/signed-costs.json) · [Feedback](CELLSCRIPT_FEEDBACK.md)
 
-[Client comparison](docs/CLIENT.md) · [Signed local chain](docs/SIGNED_NODE.md) · [Lifecycle Type](src/lifecycle.cell) · [Paired results](docs/LIFECYCLE.md) · [Dispatch study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
-
-The [client](client/src/main.cell) implements group dispatch, initial layout, testnet reset and destruction. It invokes the full pinned Rust program for creation, updates and reorganization, including all Bitcoin proofs. The translated code dependency and signing identity change. The seven transitions on each arm include both mainnet Bitcoin headers and testnet3 genesis on an isolated CKB chain. Competing forks and live Bitcoin synchronization remain open.
+The [client](client/src/main.cell) checks the Type ID, info and client positions, client rotation, fork and tip identities and chain work. The translated deployment has a new Script identity. Reset and destruction run without the proof dependency. The signed fixtures use Bitcoin mainnet headers and testnet3 genesis on local CKB chains. They cover a longer extension of the same prefix. Competing forks and live synchronization remain open.
 
 The earlier two-operation program retains its separate 21 pairs. The initial dispatch projection has 12 isolated examples. Each corpus uses its own assumptions. See [header provenance and license](NOTICE.md).
 
@@ -56,4 +46,4 @@ rustup toolchain install 1.76.0 --profile minimal --target riscv64imac-unknown-n
 ./research/mixed-bundle/replay.sh
 ```
 
-The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). The additional [client rows](docs/client.json), [lifecycle rows](docs/lifecycle.json) and saved [receipts](docs/signed.json) are also checked. Run `./scripts/node.sh` with the [node prerequisites](docs/SIGNED_NODE.md#reproduce) for a fresh signed trial. See [handover notes](docs/HANDOVER.md) before changing a pin.
+The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). The [client rows](docs/client.json), [state cases](docs/state.json), [profiles](docs/profiles.json), [lifecycle rows](docs/lifecycle.json) and saved [receipts](docs/signed.json) are also checked. Run `./scripts/node.sh` with the [node prerequisites](docs/SIGNED_NODE.md#reproduce) for a fresh signed trial. See [handover notes](docs/HANDOVER.md) before changing a pin.

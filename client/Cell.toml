@@ -13,13 +13,13 @@ target_profile = "ckb"
 
 [[deploy.ckb.trusted_external_verifiers]]
 schema = "cellscript-trusted-external-verifier-v1"
-name = "spv-operations"
+name = "spv-proofs"
 scope = "action:verify"
 operation = "exec"
 adapter = "u8-args-v1"
-code_hash = "43a40eaa3f3543c7ee319f9d8f096241c7d12e5988b4defc835bcbdfea8d98df"
+code_hash = "623f381efe48c4c50e22e321b6f1edb0b4c885b6d0bf41bee630cb7e061fad2a"
 hash_type = "data"
-source_identity = "utxostack/ckb-bitcoin-spv-contracts 94f5606bf3a80c201dc1bd341d739c32c1a29198, ckb-bitcoin-spv-type-lock"
+source_identity = "utxostack/ckb-bitcoin-spv-contracts 94f5606bf3a80c201dc1bd341d739c32c1a29198, verifier/proofs.rs and ckb-bitcoin-spv-verifier 6c3f3d1"
 applicability = "Create, update and reorganization of the executing SPV Type group"
-trust_basis = "Pinned Rust reference with ckb-bitcoin-spv-verifier 6c3f3d1, rebuilt by scripts/reference.sh"
-guarantees = ["Complete reference validation of creation, update or reorganization, including Bitcoin proofs"]
+trust_basis = "Pinned Rust proof library with ckb-bitcoin-spv-verifier 6c3f3d1, rebuilt by scripts/reference.sh"
+guarantees = ["Initialize Bitcoin bootstrap outputs after parent validation, or verify the specified header and MMR update from the selected predecessor"]

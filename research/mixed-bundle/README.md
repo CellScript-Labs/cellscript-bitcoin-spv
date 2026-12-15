@@ -2,7 +2,7 @@
 
 ## 0.40 signed replay
 
-Twenty-one signed state transitions reproduce byte for byte. The [third deployment](current.json) uses a new local chain and fresh signatures. Its [seven projections](current-review.json) include a reorganisation and a testnet reset. Both modes reject all 19 stale commitments per deployment. Bitcoin proof validation remains in the original verifier. The signed-admission CI job fetches the two pinned dependencies and runs the full replay.
+Twenty-one signed state transitions reproduce byte for byte. The [third deployment](current.json) uses a new local chain and fresh signatures. Its [seven projections](current-review.json) include a reorganisation and a testnet reset. Both modes reject all 19 stale commitments per deployment. The [proof engine](../../verifier/proofs.rs) uses the original Bitcoin library. The signed-admission CI job fetches the two pinned dependencies and runs the full replay.
 
 ## Scope
 
@@ -20,7 +20,7 @@ Both ProtocolBundle modes reproduced seven signed state transitions from the [fi
 
 These Bitcoin data sets run on local CKB. Their names describe the input vectors. The [harness](src/main.rs) resolves previous outputs and all Type members. Creation has no Type input. Destruction has no Type output. The first table carries the wallet signature with the original output-type payload where applicable. The wallet covers this record and the remaining same-group slots. The CellScript action consumes zero generated argument bytes. No CSARG is inserted into the table.
 
-The 45 ProofPlan records and ten inferred context reads cover the selected action. The [trusted upstream program](../../client/Cell.toml) still handles creation, update and reorganization. The reset and destruction fixtures omit its dependency. Preserve those differences when resolving deployment inputs.
+The 121 ProofPlan records and 14 inferred context reads cover the selected action. The [trusted engine](../../client/Cell.toml) checks the initialized state and header proofs selected by the [client](../../docs/PROOFS.md). The reset and destruction fixtures omit its dependency. Preserve those differences when resolving deployment inputs.
 
 ### What the results mean
 

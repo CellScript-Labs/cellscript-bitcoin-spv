@@ -6,11 +6,230 @@ error ClientError {
     CreateNotEnoughCells = 32,
     CreateShouldBeOrdered = 33,
     CreateCellsCountNotMatched = 34,
+    CreateIncorrectUniqueId = 35,
     CreateBadInfoCellData = 36,
     CreateInfoIndexShouldBeZero = 37,
-    CreateBadClientCellData = 39,
-    CreateNewClientIsIncorrect = 40,
     DestroyNotEnoughCells = 47,
+    UpdateInputInfoNotFound = 48,
+    UpdateInputClientNotFound = 49,
+    UpdateInputClientIdIsMismatch = 50,
+    UpdateOutputInfoNotFound = 51,
+    UpdateOutputClientNotFound = 52,
+    UpdateOutputInfoChanged = 53,
+    UpdateCellDepMoreThanOne = 54,
+    UpdateCellDepNotFound = 55,
+    UpdateCellDepClientNotFound = 56,
+    UpdateCellDepClientIdIsMismatch = 57,
+    ReorgNotBetterChain = 64,
+    ReorgInputMalformed = 65,
+    ReorgInputInfoNotFound = 66,
+    ReorgInputInfoDuplicated = 68,
+    ReorgInputTipClientNotFound = 69,
+    ReorgInputClientIdsIsMismatch = 71,
+    ReorgOutputMalformed = 72,
+    ReorgOutputInfoNotFound = 73,
+    ReorgOutputInfoDuplicated = 74,
+    ReorgOutputTipClientNotFound = 75,
+    ReorgOutputClientIdsIsMismatch = 76,
+    ReorgNewClientIsIncorrect = 77,
+    ReorgCellDepMoreThanOne = 78,
+    ReorgCellDepNotFound = 79,
+    ReorgCellDepClientNotFound = 80,
+    ReorgCellDepClientIdIsMismatch = 81,
+    InvalidArithmetic = -1,
+}
+
+struct TypeSeed has fixed, serializable {
+    since: u64, tx: Hash, index: u32, count: u64,
+}
+
+struct ClientWire has fixed, serializable {
+    id: u8, tip: Hash, minimum: u32, maximum: u32, work: Hash, children: Hash,
+    start_time: u32, next_target: u32,
+}
+
+const HEADER: u64 = 53;
+const COUNT: u64 = HEADER + encoded_size::<Hash>();
+const FLAGS: u64 = COUNT + 1;
+const CLIENT: u64 = encoded_size::<ClientWire>();
+const WORK: u64 = 1 + encoded_size::<Hash>() + 8;
+
+// This protocol commits to the number of group outputs, including info.
+resource InputCell has store { tag: u8, }
+
+fn valid_id(count: u64) -> bool {
+    let first = ckb::input::<InputCell>(0);
+    let seed = new TypeSeed {
+        since: ckb::since_to_raw(first.since),
+        tx: ckb::input_out_point_tx_hash(first),
+        index: ckb::input_out_point_index(first),
+        count: count,
+    };
+    let expected = ckb::hash_data_packed(seed).0;
+    let cell = source::group_output(0);
+    for i in 0..32 {
+        if ckb::cell_type_u8(cell, HEADER + i) != expected[i] as u64 { return false; }
+    }
+    return true;
+}
+
+fn dependency(id: u64, reorg: bool) {
+    let own = ckb::current_script_hash();
+    let n = ckb::cell_count(source::cell_dep(0));
+    let mut at = n;
+    for i in 0..n {
+        let dep = source::cell_dep(i);
+        if ckb::cell_has_type(dep) && ckb::cell_type_hash(dep) == own {
+            if reorg { require at == n else ClientError::ReorgCellDepMoreThanOne; }
+            else { require at == n else ClientError::UpdateCellDepMoreThanOne; }
+            at = i;
+        }
+    }
+    if reorg {
+        require at < n else ClientError::ReorgCellDepNotFound;
+        let fork = source::cell_dep(at);
+        require ckb::cell_data_size(fork) == CLIENT else ClientError::ReorgCellDepClientNotFound;
+        require ckb::cell_data_u8(fork, 0) == id else ClientError::ReorgCellDepClientIdIsMismatch;
+    } else {
+        require at < n else ClientError::UpdateCellDepNotFound;
+        let tip = source::cell_dep(at);
+        require ckb::cell_data_size(tip) == CLIENT else ClientError::UpdateCellDepClientNotFound;
+        require ckb::cell_data_u8(tip, 0) == id else ClientError::UpdateCellDepClientIdIsMismatch;
+    }
+}
+
+fn update(count: u64) {
+    let mut input: u64 = 0;
+    if ckb::cell_data_size(source::group_input(0)) != 1 {
+        require ckb::cell_data_size(source::group_input(1)) == 1 else ClientError::UpdateInputInfoNotFound;
+        input = 1;
+    }
+    let client = source::group_input(1 - input);
+    require ckb::cell_data_size(client) == CLIENT else ClientError::UpdateInputClientNotFound;
+    let tip = ckb::cell_data_u8(source::group_input(input), 0);
+    require tip < 255 else ClientError::InvalidArithmetic;
+    let mut next = tip + 1;
+    if next >= count { next = 0; }
+    require ckb::cell_data_u8(client, 0) == next else ClientError::UpdateInputClientIdIsMismatch;
+    let mut output: u64 = 0;
+    if ckb::cell_data_size(source::group_output(0)) != 1 {
+        require ckb::cell_data_size(source::group_output(1)) == 1 else ClientError::UpdateOutputInfoNotFound;
+        output = 1;
+    }
+    require ckb::cell_data_size(source::group_output(1 - output)) == CLIENT else ClientError::UpdateOutputClientNotFound;
+    require ckb::cell_data_u8(source::group_output(output), 0) == next else ClientError::UpdateOutputInfoChanged;
+    dependency(tip, false);
+}
+
+// Client IDs are bytes. A 256-bit set checks the exact permutation in
+// linear time. Each group has exactly one info Cell and fewer clients than
+// the ring size, so the expected walk cannot repeat an ID.
+struct IdSet has fixed, serializable { a: u64, b: u64, c: u64, d: u64, }
+
+fn empty_ids() -> IdSet {
+    return new IdSet { a: 0, b: 0, c: 0, d: 0, };
+}
+
+fn add(ids: IdSet, id: u64) -> IdSet {
+    let bit: u64 = 1 << (id % 64);
+    let mut a = ids.a;
+    let mut b = ids.b;
+    let mut c = ids.c;
+    let mut d = ids.d;
+    if id < 64 { a = a | bit; }
+    else if id < 128 { b = b | bit; }
+    else if id < 192 { c = c | bit; }
+    else { d = d | bit; }
+    return new IdSet { a: a, b: b, c: c, d: d, };
+}
+
+fn same(a: IdSet, b: IdSet) -> bool {
+    return a.a == b.a && a.b == b.b && a.c == b.c && a.d == b.d;
+}
+
+fn same_body(left: SourceView, right: SourceView) -> bool {
+    for i in 0..14 {
+        let pos = 1 + i * 8;
+        if ckb::cell_data_u64_le(left, pos) != ckb::cell_data_u64_le(right, pos) { return false; }
+    }
+    return true;
+}
+
+// U256 partial_chain_work uses little-endian limbs.
+fn better(old: SourceView, next: SourceView) -> bool {
+    for i in 0..4 {
+        let pos = WORK + (3 - i) * 8;
+        let before = ckb::cell_data_u64_le(old, pos);
+        let after = ckb::cell_data_u64_le(next, pos);
+        if before != after { return before < after; }
+    }
+    return false;
+}
+
+fn reorg(n: u64, count: u64, testnet: bool) {
+    let mut info = n;
+    let mut ids = empty_ids();
+    for i in 0..n {
+        let cell = source::group_input(i);
+        let length = ckb::cell_data_size(cell);
+        if length == 1 {
+            require info == n else ClientError::ReorgInputInfoDuplicated;
+            info = i;
+        } else {
+            require length == CLIENT else ClientError::ReorgInputMalformed;
+            ids = add(ids, ckb::cell_data_u8(cell, 0));
+        }
+    }
+    require info < n else ClientError::ReorgInputInfoNotFound;
+    let tip = ckb::cell_data_u8(source::group_input(info), 0);
+    let mut prior = n;
+    for i in 0..n {
+        if i != info && ckb::cell_data_u8(source::group_input(i), 0) == tip {
+            prior = i;
+            break;
+        }
+    }
+    require prior < n else ClientError::ReorgInputTipClientNotFound;
+    let mut expected = empty_ids();
+    let mut fork = tip;
+    let mut next = tip;
+    for i in 1..n {
+        expected = add(expected, fork);
+        next = fork;
+        if fork == 0 { fork = count - 1; }
+        else { fork = fork - 1; }
+    }
+    require same(ids, expected) else ClientError::ReorgInputClientIdsIsMismatch;
+
+    let mut found = false;
+    let mut head = n;
+    let mut first = n;
+    let mut output_ids = empty_ids();
+    for i in 0..n {
+        let out = source::group_output(i);
+        let length = ckb::cell_data_size(out);
+        if length == CLIENT {
+            if first == n { first = i; }
+            else {
+                require same_body(source::group_output_view(first), source::group_output_view(i))
+                    else ClientError::ReorgNewClientIsIncorrect;
+            }
+            let id = ckb::cell_data_u8(out, 0);
+            output_ids = add(output_ids, id);
+            if id == next { head = i; }
+        } else {
+            require length == 1 else ClientError::ReorgOutputMalformed;
+            require !found else ClientError::ReorgOutputInfoDuplicated;
+            require ckb::cell_data_u8(out, 0) == next else ClientError::UpdateOutputInfoChanged;
+            found = true;
+        }
+    }
+    require found else ClientError::ReorgOutputInfoNotFound;
+    require head < n else ClientError::ReorgOutputTipClientNotFound;
+    require same(output_ids, expected) else ClientError::ReorgOutputClientIdsIsMismatch;
+    require testnet || better(source::group_input_view(prior), source::group_output_view(head))
+        else ClientError::ReorgNotBetterChain;
+    dependency(fork, true);
 }
 
 // Count adjacent absolute outputs before reading any client data.
@@ -35,21 +254,17 @@ pub action verify() {
     let outputs = ckb::cell_count(source::group_output(0));
     if inputs == 0 {
         let first = source::group_output(0);
-        require ckb::cell_type_size(first) == 87 else ClientError::Encoding;
+        require ckb::cell_type_size(first) == FLAGS + 1 else ClientError::Encoding;
         require outputs >= 4 else ClientError::CreateNotEnoughCells;
         require contiguous(outputs) else ClientError::CreateShouldBeOrdered;
-        require outputs == ckb::cell_type_u8(first, 85) + 1 else ClientError::CreateCellsCountNotMatched;
+        require outputs == ckb::cell_type_u8(first, COUNT) + 1 else ClientError::CreateCellsCountNotMatched;
+        require valid_id(outputs) else ClientError::CreateIncorrectUniqueId;
         require ckb::cell_data_size(first) == 1 else ClientError::CreateBadInfoCellData;
         require ckb::cell_data_u8(first, 0) == 0 else ClientError::CreateInfoIndexShouldBeZero;
-        for i in 1..outputs {
-            let client = source::group_output(i);
-            require ckb::cell_data_size(client) == 113 else ClientError::CreateBadClientCellData;
-            require ckb::cell_data_u8(client, 0) + 1 == i else ClientError::CreateNewClientIsIncorrect;
-        }
     } else {
         let first = source::group_input(0);
-        require ckb::cell_type_size(first) == 87 else ClientError::Encoding;
-        let cells = ckb::cell_type_u8(first, 85) + 1;
+        require ckb::cell_type_size(first) == FLAGS + 1 else ClientError::Encoding;
+        let cells = ckb::cell_type_u8(first, COUNT) + 1;
         if outputs == 0 {
             require inputs == cells else ClientError::DestroyNotEnoughCells;
             return;
@@ -59,18 +274,21 @@ pub action verify() {
         // Two pairs always select update, even with testnet flags.
         if inputs > 2 {
             if inputs == cells {
-                let flags = ckb::cell_type_u8(first, 86);
+                let flags = ckb::cell_type_u8(first, FLAGS);
                 require flags >= 128 else ClientError::UnknownOperation;
                 require flags < 192 else ClientError::UnknownOperation;
                 return;
             }
             require inputs < cells else ClientError::UnknownOperation;
+            let chain = ckb::cell_type_u8(first, FLAGS);
+            reorg(inputs, cells - 1, chain >= 128 && chain < 192);
+        } else {
+            update(cells - 1);
         }
     }
 
-    // The pinned program checks Type ID, bootstrap and Bitcoin state proofs.
-    // It receives the original group, arguments and witnesses through EXEC.
-    let verifier = Hash::from_bytes(b"\x43\xa4\x0e\xaa\x3f\x35\x43\xc7\xee\x31\x9f\x9d\x8f\x09\x62\x41\xc7\xd1\x2e\x59\x88\xb4\xde\xfc\x83\x5b\xcb\xdf\xea\x8d\x98\xdf");
+    // The remaining proof needs the original output witness and Bitcoin library.
+    let verifier = Hash::from_bytes(b"\x62\x3f\x38\x1e\xfe\x48\xc4\xc5\x0e\x22\xe3\x21\xb6\xf1\xed\xb0\xb4\xc8\x85\xb6\xd0\xbf\x41\xbe\xe6\x30\xcb\x7e\x06\x1f\xad\x2a");
     let count = ckb::cell_count(source::cell_dep(0));
     let mut position = count;
     for i in 0..count {
@@ -80,6 +298,6 @@ pub action verify() {
         }
     }
     require position < count;
-    ckb::trusted_exec_cell_dep_u8_args(position, Hash::from_bytes(b"\x43\xa4\x0e\xaa\x3f\x35\x43\xc7\xee\x31\x9f\x9d\x8f\x09\x62\x41\xc7\xd1\x2e\x59\x88\xb4\xde\xfc\x83\x5b\xcb\xdf\xea\x8d\x98\xdf"), 1, 49, 0, 0, 0);
+    ckb::trusted_exec_cell_dep_no_args(position, Hash::from_bytes(b"\x62\x3f\x38\x1e\xfe\x48\xc4\xc5\x0e\x22\xe3\x21\xb6\xf1\xed\xb0\xb4\xc8\x85\xb6\xd0\xbf\x41\xbe\xe6\x30\xcb\x7e\x06\x1f\xad\x2a"));
     require false;
 }

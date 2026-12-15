@@ -39,9 +39,9 @@ for (const [i, r] of rows.entries()) {
   }
   if (only) continue
   const meta = json(`${dir}/metadata.json`)
-  assert.equal(meta.runtime.proof_plan.length, 45)
+  assert.equal(meta.runtime.proof_plan.length, 121)
   const effects = meta.actions[0].effects
-  assert.equal(effects.context_reads.length, 10)
+  assert.equal(effects.context_reads.length, 14)
   assert.deepEqual(effects.process_ops, ['exec'])
   for (const mode of ['developer','architect']) {
     const sdk = await import(`../../${dir}/${mode}-sdk/src/index.ts`)

@@ -107,10 +107,12 @@ use vectors::Chain;
 
 const RUST: &str = "target/upstream.elf";
 const PARENT: &str = "target/artifacts/client.elf";
-const VERIFIER: &str = "0x43a40eaa3f3543c7ee319f9d8f096241c7d12e5988b4defc835bcbdfea8d98df";
+const PROOF: &str = "target/artifacts/proofs.elf";
+const PROOF_HASH: &str = "0x623f381efe48c4c50e22e321b6f1edb0b4c885b6d0bf41bee630cb7e061fad2a";
+const RUST_HASH: &str = "0x43a40eaa3f3543c7ee319f9d8f096241c7d12e5988b4defc835bcbdfea8d98df";
 
 fn files(mixed: bool) -> Vec<&'static str> {
-    if mixed { vec![PARENT, RUST] } else { vec![RUST] }
+    if mixed { vec![PARENT, PROOF] } else { vec![RUST] }
 }
 
 fn typed(lock: &Value, ty: &Value) -> Value {
@@ -298,7 +300,7 @@ impl Experiment<'_> {
 }
 fn run(net: &mut CkbDevnet, genesis: &Value, key: &SecretKey, lock: &Value, mixed: bool) -> Result<Value> {
     let code = files(mixed).into_iter().map(fs::read).collect::<std::io::Result<Vec<_>>>()?;
-    ensure!(ckb_hash_hex(code.last().context("verifier")?) == VERIFIER);
+    ensure!(ckb_hash_hex(code.last().context("verifier")?) == if mixed { PROOF_HASH } else { RUST_HASH });
     let mut outputs = vec![output((code[0].len() as u64 + 100) * SHANNONS, lock), output(4 * AMOUNT, lock), output(4 * AMOUNT, lock)];
     let mut data = vec![hex0x(&code[0]), "0x".into(), "0x".into()];
     if mixed {

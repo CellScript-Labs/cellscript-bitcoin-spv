@@ -1,0 +1,386 @@
+{
+  "docs/signed.json": [
+    {
+      "cellscript": {
+        "cell_deps": 3,
+        "cycles": 1947893,
+        "payload_bytes": 173,
+        "tx_bytes": 1528,
+        "witness_bytes": 185
+      },
+      "chain": "mainnet_headers",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 2412448,
+        "payload_bytes": 173,
+        "tx_bytes": 1491,
+        "witness_bytes": 185
+      },
+      "step": "created"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 4,
+        "cycles": 2023126,
+        "payload_bytes": 261,
+        "tx_bytes": 1087,
+        "witness_bytes": 281
+      },
+      "chain": "mainnet_headers",
+      "original": {
+        "cell_deps": 3,
+        "cycles": 2462892,
+        "payload_bytes": 261,
+        "tx_bytes": 1050,
+        "witness_bytes": 281
+      },
+      "step": "updated"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 4,
+        "cycles": 2131122,
+        "payload_bytes": 341,
+        "tx_bytes": 1528,
+        "witness_bytes": 369
+      },
+      "chain": "mainnet_headers",
+      "original": {
+        "cell_deps": 3,
+        "cycles": 3268187,
+        "payload_bytes": 341,
+        "tx_bytes": 1491,
+        "witness_bytes": 369
+      },
+      "step": "reorganized"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 2,
+        "cycles": 1748294,
+        "payload_bytes": 85,
+        "tx_bytes": 544,
+        "witness_bytes": 121
+      },
+      "chain": "mainnet_headers",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 1886800,
+        "payload_bytes": 85,
+        "tx_bytes": 544,
+        "witness_bytes": 121
+      },
+      "step": "destroyed"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 3,
+        "cycles": 1952632,
+        "payload_bytes": 173,
+        "tx_bytes": 1528,
+        "witness_bytes": 185
+      },
+      "chain": "testnet_genesis",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 2431354,
+        "payload_bytes": 173,
+        "tx_bytes": 1491,
+        "witness_bytes": 185
+      },
+      "step": "created"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 2,
+        "cycles": 1718252,
+        "payload_bytes": 85,
+        "tx_bytes": 1559,
+        "witness_bytes": 121
+      },
+      "chain": "testnet_genesis",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 2025972,
+        "payload_bytes": 85,
+        "tx_bytes": 1559,
+        "witness_bytes": 121
+      },
+      "step": "reset"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 2,
+        "cycles": 1701009,
+        "payload_bytes": 85,
+        "tx_bytes": 544,
+        "witness_bytes": 121
+      },
+      "chain": "testnet_genesis",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 1916131,
+        "payload_bytes": 85,
+        "tx_bytes": 544,
+        "witness_bytes": 121
+      },
+      "step": "destroyed"
+    }
+  ],
+  "research/mixed-bundle/repeat.json": [
+    {
+      "cellscript": {
+        "cell_deps": 3,
+        "cycles": 1963084,
+        "payload_bytes": 173,
+        "tx_bytes": 1528,
+        "witness_bytes": 185
+      },
+      "chain": "mainnet_headers",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 2425238,
+        "payload_bytes": 173,
+        "tx_bytes": 1491,
+        "witness_bytes": 185
+      },
+      "step": "created"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 4,
+        "cycles": 2030010,
+        "payload_bytes": 261,
+        "tx_bytes": 1087,
+        "witness_bytes": 281
+      },
+      "chain": "mainnet_headers",
+      "original": {
+        "cell_deps": 3,
+        "cycles": 2438443,
+        "payload_bytes": 261,
+        "tx_bytes": 1050,
+        "witness_bytes": 281
+      },
+      "step": "updated"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 4,
+        "cycles": 2143259,
+        "payload_bytes": 341,
+        "tx_bytes": 1528,
+        "witness_bytes": 369
+      },
+      "chain": "mainnet_headers",
+      "original": {
+        "cell_deps": 3,
+        "cycles": 3248235,
+        "payload_bytes": 341,
+        "tx_bytes": 1491,
+        "witness_bytes": 369
+      },
+      "step": "reorganized"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 2,
+        "cycles": 1718427,
+        "payload_bytes": 85,
+        "tx_bytes": 544,
+        "witness_bytes": 121
+      },
+      "chain": "mainnet_headers",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 1909364,
+        "payload_bytes": 85,
+        "tx_bytes": 544,
+        "witness_bytes": 121
+      },
+      "step": "destroyed"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 3,
+        "cycles": 1945374,
+        "payload_bytes": 173,
+        "tx_bytes": 1528,
+        "witness_bytes": 185
+      },
+      "chain": "testnet_genesis",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 2440871,
+        "payload_bytes": 173,
+        "tx_bytes": 1491,
+        "witness_bytes": 185
+      },
+      "step": "created"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 2,
+        "cycles": 1732715,
+        "payload_bytes": 85,
+        "tx_bytes": 1559,
+        "witness_bytes": 121
+      },
+      "chain": "testnet_genesis",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 2043636,
+        "payload_bytes": 85,
+        "tx_bytes": 1559,
+        "witness_bytes": 121
+      },
+      "step": "reset"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 2,
+        "cycles": 1733657,
+        "payload_bytes": 85,
+        "tx_bytes": 544,
+        "witness_bytes": 121
+      },
+      "chain": "testnet_genesis",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 1922932,
+        "payload_bytes": 85,
+        "tx_bytes": 544,
+        "witness_bytes": 121
+      },
+      "step": "destroyed"
+    }
+  ],
+  "research/mixed-bundle/current.json": [
+    {
+      "cellscript": {
+        "cell_deps": 3,
+        "cycles": 1955009,
+        "payload_bytes": 173,
+        "tx_bytes": 1528,
+        "witness_bytes": 185
+      },
+      "chain": "mainnet_headers",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 2433637,
+        "payload_bytes": 173,
+        "tx_bytes": 1491,
+        "witness_bytes": 185
+      },
+      "step": "created"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 4,
+        "cycles": 2006406,
+        "payload_bytes": 261,
+        "tx_bytes": 1087,
+        "witness_bytes": 281
+      },
+      "chain": "mainnet_headers",
+      "original": {
+        "cell_deps": 3,
+        "cycles": 2426190,
+        "payload_bytes": 261,
+        "tx_bytes": 1050,
+        "witness_bytes": 281
+      },
+      "step": "updated"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 4,
+        "cycles": 2156010,
+        "payload_bytes": 341,
+        "tx_bytes": 1528,
+        "witness_bytes": 369
+      },
+      "chain": "mainnet_headers",
+      "original": {
+        "cell_deps": 3,
+        "cycles": 3229036,
+        "payload_bytes": 341,
+        "tx_bytes": 1491,
+        "witness_bytes": 369
+      },
+      "step": "reorganized"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 2,
+        "cycles": 1724637,
+        "payload_bytes": 85,
+        "tx_bytes": 544,
+        "witness_bytes": 121
+      },
+      "chain": "mainnet_headers",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 1892193,
+        "payload_bytes": 85,
+        "tx_bytes": 544,
+        "witness_bytes": 121
+      },
+      "step": "destroyed"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 3,
+        "cycles": 1919364,
+        "payload_bytes": 173,
+        "tx_bytes": 1528,
+        "witness_bytes": 185
+      },
+      "chain": "testnet_genesis",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 2444322,
+        "payload_bytes": 173,
+        "tx_bytes": 1491,
+        "witness_bytes": 185
+      },
+      "step": "created"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 2,
+        "cycles": 1700965,
+        "payload_bytes": 85,
+        "tx_bytes": 1559,
+        "witness_bytes": 121
+      },
+      "chain": "testnet_genesis",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 2043622,
+        "payload_bytes": 85,
+        "tx_bytes": 1559,
+        "witness_bytes": 121
+      },
+      "step": "reset"
+    },
+    {
+      "cellscript": {
+        "cell_deps": 2,
+        "cycles": 1703932,
+        "payload_bytes": 85,
+        "tx_bytes": 544,
+        "witness_bytes": 121
+      },
+      "chain": "testnet_genesis",
+      "original": {
+        "cell_deps": 2,
+        "cycles": 1920289,
+        "payload_bytes": 85,
+        "tx_bytes": 544,
+        "witness_bytes": 121
+      },
+      "step": "destroyed"
+    }
+  ]
+}

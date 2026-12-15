@@ -1,6 +1,6 @@
 # Bitcoin SPV implementation policy
 
-The Grand Translation Programme uses native reimplementation with semantic equivalence as the default. The [current implementation](../client/src/main.cell) and its [signed evidence](SIGNED_NODE.md) retain their measured scope. Reusing an older encoding in an interoperability test does not broaden that scope.
+The Grand Translation Programme uses native reimplementation with semantic equivalence as the default. The [current implementation](../client/src/main.cell) and its [signed evidence](PROOFS.md) retain their measured scope. Reusing an older encoding in an interoperability test does not broaden that scope.
 
 ## What to compare
 
@@ -10,7 +10,7 @@ Start with one business request and resolved input state. Map each deployment, b
 
 ## Interoperation boundary
 
-Keep Bitcoin consensus, proof formats and current client identities intact. The signed experiment delegates creation, updates and reorganization to the pinned Rust verifier. Preserve those checks when moving more state rules into CellScript.
+Keep Bitcoin consensus, proof formats and current client identities intact. The parent enforces the state machine. Creation, updates and reorganization use the pinned Bitcoin engine for proof-derived client verification.
 
 Use typed CellScript entries and generated builders for new deployments. Select the native CSARG or CSPOL profile when the entry needs it. Keep ordinary Lock arguments and state-derived checks free of artificial witness fields. A deployed participant may supply its own bytes. Preserve slot order, empty slots and extras. Declare the codec and authorized edits explicitly.
 

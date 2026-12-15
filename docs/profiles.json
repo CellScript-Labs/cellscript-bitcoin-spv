@@ -1,0 +1,1124 @@
+[
+  {
+    "case": "Bootstrap",
+    "cellscript": {
+      "ecalls": 40,
+      "instructions": 66008,
+      "payload_bytes": 104,
+      "tx_cycles": 238285,
+      "witness_bytes": 116
+    },
+    "upstream": {
+      "ecalls": 39,
+      "instructions": 367708,
+      "payload_bytes": 104,
+      "tx_cycles": 727492,
+      "witness_bytes": 116
+    }
+  },
+  {
+    "case": "Shifted",
+    "cellscript": {
+      "ecalls": 43,
+      "instructions": 66442,
+      "payload_bytes": 104,
+      "tx_cycles": 240696,
+      "witness_bytes": 124
+    },
+    "upstream": {
+      "ecalls": 40,
+      "instructions": 367931,
+      "payload_bytes": 104,
+      "tx_cycles": 728425,
+      "witness_bytes": 124
+    }
+  },
+  {
+    "case": "Interleaved",
+    "cellscript": {
+      "ecalls": 18,
+      "instructions": 1298,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    },
+    "upstream": {
+      "ecalls": 24,
+      "instructions": 81844,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    }
+  },
+  {
+    "case": "BadId",
+    "cellscript": {
+      "ecalls": 21,
+      "instructions": 5938,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    },
+    "upstream": {
+      "ecalls": 24,
+      "instructions": 86433,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    }
+  },
+  {
+    "case": "BadTip",
+    "cellscript": {
+      "ecalls": 23,
+      "instructions": 7870,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    },
+    "upstream": {
+      "ecalls": 27,
+      "instructions": 90512,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    }
+  },
+  {
+    "case": "BadWidth",
+    "cellscript": {
+      "ecalls": 38,
+      "instructions": 53387,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    },
+    "upstream": {
+      "ecalls": 34,
+      "instructions": 248196,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    }
+  },
+  {
+    "case": "BadClientId",
+    "cellscript": {
+      "ecalls": 38,
+      "instructions": 58340,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    },
+    "upstream": {
+      "ecalls": 35,
+      "instructions": 305656,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    }
+  },
+  {
+    "case": "BadHash",
+    "cellscript": {
+      "ecalls": 38,
+      "instructions": 58347,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    },
+    "upstream": {
+      "ecalls": 35,
+      "instructions": 305663,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    }
+  },
+  {
+    "case": "BadHeight",
+    "cellscript": {
+      "ecalls": 35,
+      "instructions": 16791,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    },
+    "upstream": {
+      "ecalls": 28,
+      "instructions": 95509,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    }
+  },
+  {
+    "case": "BadPow",
+    "cellscript": {
+      "ecalls": 35,
+      "instructions": 29550,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    },
+    "upstream": {
+      "ecalls": 28,
+      "instructions": 108268,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    }
+  },
+  {
+    "case": "MissingProof",
+    "cellscript": {
+      "ecalls": 35,
+      "instructions": 11076,
+      "payload_bytes": 16,
+      "tx_cycles": null,
+      "witness_bytes": 28
+    },
+    "upstream": {
+      "ecalls": 28,
+      "instructions": 91700,
+      "payload_bytes": 16,
+      "tx_cycles": null,
+      "witness_bytes": 28
+    }
+  },
+  {
+    "case": "Advance",
+    "cellscript": {
+      "ecalls": 49,
+      "instructions": 105387,
+      "payload_bytes": 192,
+      "tx_cycles": 301193,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 52,
+      "instructions": 389907,
+      "payload_bytes": 192,
+      "tx_cycles": 758166,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "Reversed",
+    "cellscript": {
+      "ecalls": 51,
+      "instructions": 105490,
+      "payload_bytes": 192,
+      "tx_cycles": 302362,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 52,
+      "instructions": 389816,
+      "payload_bytes": 192,
+      "tx_cycles": 757907,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "NoTip",
+    "cellscript": {
+      "ecalls": 23,
+      "instructions": 1412,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 44,
+      "instructions": 231620,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "WrongNext",
+    "cellscript": {
+      "ecalls": 12,
+      "instructions": 678,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 32,
+      "instructions": 143525,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "BadHeader",
+    "cellscript": {
+      "ecalls": 49,
+      "instructions": 34439,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 51,
+      "instructions": 317535,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "BadPeak",
+    "cellscript": {
+      "ecalls": 49,
+      "instructions": 69081,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 51,
+      "instructions": 352572,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "Reorganize",
+    "cellscript": {
+      "ecalls": 63,
+      "instructions": 180431,
+      "payload_bytes": 272,
+      "tx_cycles": 419565,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 78,
+      "instructions": 828734,
+      "payload_bytes": 272,
+      "tx_cycles": 1557256,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "EqualWork",
+    "cellscript": {
+      "ecalls": 30,
+      "instructions": 11176,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 220
+    },
+    "upstream": {
+      "ecalls": 64,
+      "instructions": 577276,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 220
+    }
+  },
+  {
+    "case": "NoFork",
+    "cellscript": {
+      "ecalls": 36,
+      "instructions": 11418,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 69,
+      "instructions": 604458,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "Testnet",
+    "cellscript": {
+      "ecalls": 40,
+      "instructions": 63429,
+      "payload_bytes": 104,
+      "tx_cycles": 234896,
+      "witness_bytes": 116
+    },
+    "upstream": {
+      "ecalls": 39,
+      "instructions": 366091,
+      "payload_bytes": 104,
+      "tx_cycles": 726271,
+      "witness_bytes": 116
+    }
+  },
+  {
+    "case": "Reset",
+    "cellscript": {
+      "ecalls": 12,
+      "instructions": 477,
+      "payload_bytes": 16,
+      "tx_cycles": 14308,
+      "witness_bytes": 52
+    },
+    "upstream": {
+      "ecalls": 35,
+      "instructions": 141928,
+      "payload_bytes": 16,
+      "tx_cycles": 316562,
+      "witness_bytes": 52
+    }
+  },
+  {
+    "case": "MainnetReset",
+    "cellscript": {
+      "ecalls": 12,
+      "instructions": 458,
+      "payload_bytes": 16,
+      "tx_cycles": null,
+      "witness_bytes": 52
+    },
+    "upstream": {
+      "ecalls": 34,
+      "instructions": 141953,
+      "payload_bytes": 16,
+      "tx_cycles": null,
+      "witness_bytes": 52
+    }
+  },
+  {
+    "case": "Destroy",
+    "cellscript": {
+      "ecalls": 8,
+      "instructions": 338,
+      "payload_bytes": 16,
+      "tx_cycles": 12042,
+      "witness_bytes": 52
+    },
+    "upstream": {
+      "ecalls": 27,
+      "instructions": 84313,
+      "payload_bytes": 16,
+      "tx_cycles": 205828,
+      "witness_bytes": 52
+    }
+  },
+  {
+    "case": "Partial",
+    "cellscript": {
+      "ecalls": 7,
+      "instructions": 301,
+      "payload_bytes": 16,
+      "tx_cycles": null,
+      "witness_bytes": 44
+    },
+    "upstream": {
+      "ecalls": 23,
+      "instructions": 68399,
+      "payload_bytes": 16,
+      "tx_cycles": null,
+      "witness_bytes": 44
+    }
+  },
+  {
+    "case": "IdBeforeTip",
+    "cellscript": {
+      "ecalls": 21,
+      "instructions": 5938,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    },
+    "upstream": {
+      "ecalls": 24,
+      "instructions": 86433,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    }
+  },
+  {
+    "case": "IdBeforeWidth",
+    "cellscript": {
+      "ecalls": 21,
+      "instructions": 5938,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    },
+    "upstream": {
+      "ecalls": 24,
+      "instructions": 86433,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    }
+  },
+  {
+    "case": "MissingBeforeWidth",
+    "cellscript": {
+      "ecalls": 35,
+      "instructions": 11076,
+      "payload_bytes": 16,
+      "tx_cycles": null,
+      "witness_bytes": 28
+    },
+    "upstream": {
+      "ecalls": 28,
+      "instructions": 91700,
+      "payload_bytes": 16,
+      "tx_cycles": null,
+      "witness_bytes": 28
+    }
+  },
+  {
+    "case": "PowBeforeWidth",
+    "cellscript": {
+      "ecalls": 35,
+      "instructions": 29550,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    },
+    "upstream": {
+      "ecalls": 28,
+      "instructions": 108268,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    }
+  },
+  {
+    "case": "ClientBeforeWidth",
+    "cellscript": {
+      "ecalls": 37,
+      "instructions": 51655,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    },
+    "upstream": {
+      "ecalls": 32,
+      "instructions": 245463,
+      "payload_bytes": 104,
+      "tx_cycles": null,
+      "witness_bytes": 116
+    }
+  },
+  {
+    "case": "BothInputInfo",
+    "cellscript": {
+      "ecalls": 10,
+      "instructions": 445,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 27,
+      "instructions": 87175,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "NeitherInputInfo",
+    "cellscript": {
+      "ecalls": 10,
+      "instructions": 440,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 26,
+      "instructions": 85480,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "InputClientWidth",
+    "cellscript": {
+      "ecalls": 10,
+      "instructions": 445,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 27,
+      "instructions": 87553,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "BothOutputInfo",
+    "cellscript": {
+      "ecalls": 14,
+      "instructions": 783,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 37,
+      "instructions": 148591,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "NeitherOutputInfo",
+    "cellscript": {
+      "ecalls": 14,
+      "instructions": 779,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 36,
+      "instructions": 146905,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "OutputClientWidth",
+    "cellscript": {
+      "ecalls": 14,
+      "instructions": 783,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 37,
+      "instructions": 148969,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "OutputInfo",
+    "cellscript": {
+      "ecalls": 15,
+      "instructions": 903,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 39,
+      "instructions": 204028,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "OutputBeforeDep",
+    "cellscript": {
+      "ecalls": 15,
+      "instructions": 903,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 39,
+      "instructions": 204028,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "DuplicateTip",
+    "cellscript": {
+      "ecalls": 25,
+      "instructions": 1961,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 45,
+      "instructions": 245687,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "TipWidth",
+    "cellscript": {
+      "ecalls": 26,
+      "instructions": 1855,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 48,
+      "instructions": 247095,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "TipId",
+    "cellscript": {
+      "ecalls": 27,
+      "instructions": 1971,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 50,
+      "instructions": 301757,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "NoUpdate",
+    "cellscript": {
+      "ecalls": 48,
+      "instructions": 12639,
+      "payload_bytes": 16,
+      "tx_cycles": null,
+      "witness_bytes": 36
+    },
+    "upstream": {
+      "ecalls": 51,
+      "instructions": 308938,
+      "payload_bytes": 16,
+      "tx_cycles": null,
+      "witness_bytes": 36
+    }
+  },
+  {
+    "case": "AdvanceWrap",
+    "cellscript": {
+      "ecalls": 49,
+      "instructions": 105391,
+      "payload_bytes": 192,
+      "tx_cycles": 301202,
+      "witness_bytes": 212
+    },
+    "upstream": {
+      "ecalls": 52,
+      "instructions": 389907,
+      "payload_bytes": 192,
+      "tx_cycles": 758166,
+      "witness_bytes": 212
+    }
+  },
+  {
+    "case": "BadInput",
+    "cellscript": {
+      "ecalls": 12,
+      "instructions": 983,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 33,
+      "instructions": 117145,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "MissingInputInfo",
+    "cellscript": {
+      "ecalls": 16,
+      "instructions": 4324,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 40,
+      "instructions": 277595,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "DuplicateInputInfo",
+    "cellscript": {
+      "ecalls": 14,
+      "instructions": 2133,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 38,
+      "instructions": 174585,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "TipAbsent",
+    "cellscript": {
+      "ecalls": 16,
+      "instructions": 3508,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 41,
+      "instructions": 229100,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "DuplicateIds",
+    "cellscript": {
+      "ecalls": 16,
+      "instructions": 5558,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 48,
+      "instructions": 288402,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "WrongRing",
+    "cellscript": {
+      "ecalls": 16,
+      "instructions": 5558,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 48,
+      "instructions": 288402,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "BadOutput",
+    "cellscript": {
+      "ecalls": 21,
+      "instructions": 7393,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 59,
+      "instructions": 405937,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "MissingOutputInfo",
+    "cellscript": {
+      "ecalls": 24,
+      "instructions": 12768,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 63,
+      "instructions": 625831,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "DuplicateOutputInfo",
+    "cellscript": {
+      "ecalls": 19,
+      "instructions": 6430,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 55,
+      "instructions": 298945,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "WrongTip",
+    "cellscript": {
+      "ecalls": 18,
+      "instructions": 6361,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 52,
+      "instructions": 294825,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "TipNotWritten",
+    "cellscript": {
+      "ecalls": 23,
+      "instructions": 9903,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 62,
+      "instructions": 517781,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "WrongOutputIds",
+    "cellscript": {
+      "ecalls": 23,
+      "instructions": 9995,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 64,
+      "instructions": 576101,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "DifferentBodies",
+    "cellscript": {
+      "ecalls": 22,
+      "instructions": 8976,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 62,
+      "instructions": 518512,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "DuplicateFork",
+    "cellscript": {
+      "ecalls": 38,
+      "instructions": 11968,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 70,
+      "instructions": 618621,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "ForkWidth",
+    "cellscript": {
+      "ecalls": 39,
+      "instructions": 11862,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 73,
+      "instructions": 620028,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "ForkId",
+    "cellscript": {
+      "ecalls": 40,
+      "instructions": 11978,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 75,
+      "instructions": 674689,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "WorkBeforeFork",
+    "cellscript": {
+      "ecalls": 30,
+      "instructions": 11176,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 220
+    },
+    "upstream": {
+      "ecalls": 64,
+      "instructions": 577276,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 220
+    }
+  },
+  {
+    "case": "HighWorkInput",
+    "cellscript": {
+      "ecalls": 24,
+      "instructions": 10396,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 64,
+      "instructions": 577243,
+      "payload_bytes": 272,
+      "tx_cycles": null,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "HighWorkOutput",
+    "cellscript": {
+      "ecalls": 32,
+      "instructions": 10906,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 220
+    },
+    "upstream": {
+      "ecalls": 69,
+      "instructions": 604452,
+      "payload_bytes": 192,
+      "tx_cycles": null,
+      "witness_bytes": 220
+    }
+  },
+  {
+    "case": "RingWrap",
+    "cellscript": {
+      "ecalls": 63,
+      "instructions": 180431,
+      "payload_bytes": 272,
+      "tx_cycles": 419565,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 78,
+      "instructions": 828728,
+      "payload_bytes": 272,
+      "tx_cycles": 1557244,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "HighIds",
+    "cellscript": {
+      "ecalls": 63,
+      "instructions": 180462,
+      "payload_bytes": 272,
+      "tx_cycles": 419622,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 78,
+      "instructions": 829086,
+      "payload_bytes": 272,
+      "tx_cycles": 1557820,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "ReverseReorg",
+    "cellscript": {
+      "ecalls": 64,
+      "instructions": 181959,
+      "payload_bytes": 272,
+      "tx_cycles": 423289,
+      "witness_bytes": 300
+    },
+    "upstream": {
+      "ecalls": 78,
+      "instructions": 827815,
+      "payload_bytes": 272,
+      "tx_cycles": 1555409,
+      "witness_bytes": 300
+    }
+  },
+  {
+    "case": "NoReorgProof",
+    "cellscript": {
+      "ecalls": 61,
+      "instructions": 22682,
+      "payload_bytes": 16,
+      "tx_cycles": null,
+      "witness_bytes": 44
+    },
+    "upstream": {
+      "ecalls": 76,
+      "instructions": 682002,
+      "payload_bytes": 16,
+      "tx_cycles": null,
+      "witness_bytes": 44
+    }
+  }
+]

@@ -73,15 +73,59 @@ fn identity(report: &Value) -> Result<()> {
 }
 #[test]
 fn saved() -> Result<()> {
-    verify(&serde_json::from_slice(&fs::read(root().join("docs/signed.json"))?)?)
+    let mut costs = json!({});
+    for path in ["docs/signed.json", "research/mixed-bundle/repeat.json", "research/mixed-bundle/current.json"] {
+        let report: Value = serde_json::from_slice(&fs::read(root().join(path))?)?;
+        verify(&report)?;
+        costs[path] = signed_costs(&report)?;
+    }
+    let expected: Value = serde_json::from_slice(&fs::read(root().join("docs/signed-costs.json"))?)?;
+    ensure!(costs == expected);
+    Ok(())
 }
+
+fn signed_costs(report: &Value) -> Result<Value> {
+    let mut rows = Vec::new();
+    for (chain, steps) in [
+        ("mainnet_headers", &["created", "updated", "reorganized", "destroyed"][..]),
+        ("testnet_genesis", &["created", "reset", "destroyed"][..]),
+    ] {
+        for step in steps {
+            let mut row = json!({"chain":chain,"step":step});
+            for arm in ["original", "cellscript"] {
+                let record = &report[arm][chain][step];
+                let tx = packed_tx(&record["tx"])?;
+                let payload: usize = tx.witnesses().into_iter().map(|w| w.raw_data().len()).sum();
+                row[arm] = json!({
+                    "cycles":u64_hex(&record["cycles"])?,
+                    "tx_bytes":tx.as_slice().len(),
+                    "cell_deps":tx.raw().cell_deps().len(),
+                    "witness_bytes":tx.witnesses().as_slice().len(),
+                    "payload_bytes":payload,
+                });
+            }
+            for key in ["witness_bytes", "payload_bytes"] {
+                ensure!(row["original"][key] == row["cellscript"][key]);
+            }
+            let proof = u64::from(matches!(*step, "created" | "updated" | "reorganized"));
+            for (key, width) in [("cell_deps", 1), ("tx_bytes", 37)] {
+                ensure!(row["cellscript"][key] == row["original"][key].as_u64().context("cost")? + proof * width);
+            }
+            rows.push(row);
+        }
+    }
+    Ok(Value::Array(rows))
+}
+
 #[test]
 #[ignore = "requires an independent CKB integration run"]
 fn fresh() -> Result<()> {
     let file = Path::new(&std::env::var("RUN_DIR")?).join("signed.json");
     let actual: Value = serde_json::from_slice(&fs::read(file)?)?;
     ensure!(actual["binary_sha256"] == sha256_hex(&fs::read(std::env::var("CKB_BIN")?)?));
-    verify(&actual)
+    verify(&actual)?;
+    signed_costs(&actual)?;
+    Ok(())
 }
 
 fn verify(report: &Value) -> Result<()> {
@@ -92,7 +136,7 @@ fn verify(report: &Value) -> Result<()> {
         let arm = &report[if mixed { "cellscript" } else { "original" }];
         let code = files(mixed).into_iter().map(|f| fs::read(root().join(f))).collect::<std::io::Result<Vec<_>>>()?;
         ensure!(arm["sha256"] == json!(code.iter().map(|b| sha256_hex(b)).collect::<Vec<_>>()));
-        ensure!(ckb_hash_hex(code.last().context("verifier")?) == VERIFIER);
+        ensure!(ckb_hash_hex(code.last().context("verifier")?) == if mixed { PROOF_HASH } else { RUST_HASH });
         let hash = ckb_hash_hex(&code[0]);
         let deploy = &arm["deployment"];
         let mut tx = deploy["tx"].clone();

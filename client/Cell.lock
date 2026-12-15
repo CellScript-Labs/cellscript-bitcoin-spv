@@ -6,11 +6,11 @@ resolver_model = "single-package-coordinate-v1"
 edition = "2027"
 name = "bitcoin-spv-client"
 version = "0.1.0"
-source_hash = "0bbd60d698124ad2b289a605bd73caa3803065b61d2489c496231e6215df1e18"
+source_hash = "56a5a525a509b5caf3a4d874a4afba72f440fad2b8c3e8864c4c9599ac903aa5"
 compiler_requirement = "=0.33.0-alpha.2"
 resolver_compiler_version = "0.33.0-alpha.2"
 
 [root]
-manifest_digest = "sha256:f4030b3076dff8f34aab712dc74ca8fa46aa2a0d95c79d5c12ed141d8d47c385"
+manifest_digest = "sha256:d4e049659fb846525e1ffb8adc02c07d7edb5390818c0b10de765883c6209e94"
 
 [dependencies]

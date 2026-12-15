@@ -84,7 +84,7 @@ fn compile(work: &Path, network: &Value, receipt: &Value) -> Vec<Value> {
     let package = "client";
     let saved = &receipt["cellscript"];
     let code = 0;
-    let verifier = fs::read("target/upstream.elf").unwrap();
+    let verifier = fs::read("target/artifacts/proofs.elf").unwrap();
     assert_eq!(format!("0x{}", hex::encode(Sha256::digest(&verifier))), saved["sha256"][1]);
     let pkg = work.join("package");
     freeze(&pkg, network, package);
