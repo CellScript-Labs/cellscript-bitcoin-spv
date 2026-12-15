@@ -1,5 +1,9 @@
 # Bitcoin SPV Contracts in CellScript
 
+The default 0.40 build adds the [update Lock](src/update_lock.cell) alongside the client. [18 paired cases](docs/update-lock.json) cover matching and conflicting proofs, missing and malformed witnesses, conservation, arithmetic overflow and output Type restrictions. These isolated Lock comparisons are separate from the [signed client replay](docs/signed.json). Creation, update and reorganization still execute the pinned Rust verifier. See the [cost breakdown](docs/DEFAULT.md).
+
+## Earlier studies
+
 [Signed replay on 0.40](research/checked-v17/) covers 3 entries and 75 proof records in each admission mode. Both modes passed 30 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
 
 **[0.40 default build](docs/DEFAULT.md)** · 46 paired numeric exits match, including 31 rejections. [Signed SDK replay](research/mixed-bundle/)
@@ -18,7 +22,7 @@
 | Original authors | Boyu Yang, KK11, EthanYuan, Chengxing Yuan and the SPV contributors · [Full upstream history](https://github.com/utxostack/ckb-bitcoin-spv-contracts/commits/94f5606bf3a80c201dc1bd341d739c32c1a29198) |
 | Upstream license | MIT, copyright 2024 Boyu Yang |
 | New implementation | [MIT](LICENSE) · [Attribution and scope](NOTICE.md) |
-| Compiler | [CellScript `246a0694`](https://github.com/CellScript-Labs/CellScript/commit/246a0694582619ed54f2f2d2f53d1fc730713fe9), Edition 2027, authoring v16 |
+| Compiler | [CellScript `ff66ab05`](https://github.com/CellScript-Labs/CellScript/commit/ff66ab053e07440c522b0b68929be8cb2570d69d), Edition 2027, authoring v17 |
 
 ## Maintainer Invitation
 

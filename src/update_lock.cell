@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: MIT
+module bitcoin_spv::update_lock;
+
+error UpdateError {
+    ShouldNotBeType = 16,
+    WitnessIsIncorrect = 17,
+    InputsCapacityOverflow = 18,
+    OutputsCapacityOverflow = 19,
+    LostCapacityWithoutOwnership = 20,
+}
+
+use cellscript::checked_bytes::{lock_present, script_args_exact};
+
+const MAX_CAPACITY: u64 = 18446744073709551615;
+const LOCK_START: u64 = 16 + encoded_size::<u32>();
+
+// Only canonical WitnessArgs with a present lock count as proofs. A present
+// empty lock hashes the empty payload. Continue after a match so a conflicting
+// proof at another absolute input index still rejects the transaction.
+fn proved(identity: Hash) -> bool {
+    let first = source::group_input(0);
+    let count = ckb::cell_count(source::input(0));
+    let mut verified = false;
+    for i in 0..count {
+        let slot = source::input(i);
+        if ckb::cell_lock_hash(slot) == identity && lock_present(i) {
+            require script_args_exact(ckb::cell_lock_size(first), encoded_size::<Hash>())
+                else UpdateError::WitnessIsIncorrect;
+            let expected = Hash::from_bytes(ckb::cell_lock_args32(first));
+            let length = witness::u32_le(slot, 16);
+            require witness::blake2b_span(slot, LOCK_START, length) == expected
+                else UpdateError::WitnessIsIncorrect;
+            verified = true;
+        }
+    }
+    return verified;
+}
+
+fn conserve(identity: Hash, outputs: u64) {
+    let mut before: u64 = 0;
+    let inputs = ckb::cell_count(source::group_input(0));
+    for i in 0..inputs {
+        let value = ckb::cell_capacity(source::group_input(i));
+        require value <= MAX_CAPACITY - before else UpdateError::InputsCapacityOverflow;
+        before += value;
+    }
+    let mut after: u64 = 0;
+    for i in 0..outputs {
+        let cell = source::output(i);
+        if ckb::cell_lock_hash(cell) == identity {
+            let value = ckb::cell_capacity(cell);
+            require value <= MAX_CAPACITY - after else UpdateError::OutputsCapacityOverflow;
+            after += value;
+        }
+    }
+    require before <= after else UpdateError::LostCapacityWithoutOwnership;
+}
+
+pub lock unlock() {
+    let identity = ckb::current_script_hash();
+    let verified = proved(identity);
+    let outputs = ckb::cell_count(source::output(0));
+    if !verified { conserve(identity, outputs); }
+    for i in 0..outputs {
+        let cell = source::output(i);
+        if ckb::cell_has_type(cell) {
+            require ckb::cell_type_hash(cell) != identity else UpdateError::ShouldNotBeType;
+        }
+    }
+    true
+}

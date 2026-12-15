@@ -232,3 +232,6 @@ fn lifecycle_against_original() {
 mod client;
 #[path = "../src/vectors.rs"]
 mod vectors;
+
+#[path = "support/update_lock.rs"]
+mod update_lock;

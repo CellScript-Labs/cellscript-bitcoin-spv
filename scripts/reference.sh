@@ -13,3 +13,7 @@ cargo +1.76.0 build --locked --release --target riscv64imac-unknown-none-elf -p 
 mkdir -p "$root/target"
 cp "target/riscv64imac-unknown-none-elf/release/$name" "$root/target/upstream.elf"
 sha256sum "$root/target/upstream.elf"
+name=can-update-without-ownership-lock
+cargo +1.76.0 build --locked --release --target riscv64imac-unknown-none-elf -p "$name"
+cp "target/riscv64imac-unknown-none-elf/release/$name" "$root/target/update-lock.elf"
+sha256sum "$root/target/update-lock.elf"

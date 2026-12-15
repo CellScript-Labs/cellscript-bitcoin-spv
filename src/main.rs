@@ -5,11 +5,13 @@ use sha2::{Digest, Sha256};
 use std::fs;
 
 fn main() {
-    for name in ["main", "lifecycle", "client"] {
+    for name in ["main", "lifecycle", "client", "update_lock"] {
         let src = format!("src/{name}.cell");
         let file = Utf8Path::new("target/artifacts").join(format!("{name}.elf"));
         let opts = CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() };
-        let program = if name == "client" {
+        let program = if name == "update_lock" {
+            cellscript::compile_file_with_entry_lock(src.as_str(), opts, "unlock")
+        } else if name == "client" {
             cellscript::compile_path_with_executable_surface_policy(
                 "client",
                 opts,
